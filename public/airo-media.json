@@ -1,0 +1,175 @@
+{
+  "pages/home/category-transmisiones": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/used-automatic-transmission-gearbox-2012-0bCZxj.png",
+    "requestedSize": {
+      "width": 600,
+      "height": 400,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/e9bb8f269e8f8e55a269ca4cc03f6873.png",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/used-automatic-transmission-gearbox-2012-0bCZxj.png",
+      "sourceBytes": 1280862,
+      "requestedSize": {
+        "width": 600,
+        "height": 400,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/home/category-motores": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/close-up-photo-of-a-clean-honda-cr-v-201-bqv_UX.png",
+    "requestedSize": {
+      "width": 600,
+      "height": 375,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/94c283d26238149ee767664180a1d0d7.png",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/close-up-photo-of-a-clean-honda-cr-v-201-bqv_UX.png",
+      "sourceBytes": 1701009,
+      "requestedSize": {
+        "width": 600,
+        "height": 375,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/home/category-piezas": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/used-automotive-suspension-and-brake-par-PcgKBG.png",
+    "requestedSize": {
+      "width": 600,
+      "height": 400,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/3bbdbc431b17d2973c404087c137b7e9.png",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/used-automotive-suspension-and-brake-par-PcgKBG.png",
+      "sourceBytes": 1523024,
+      "requestedSize": {
+        "width": 600,
+        "height": 400,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/home/hero": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/wide-cinematic-shot-of-a-canadian-export-bHqeg6.png",
+    "requestedSize": {
+      "width": 1920,
+      "height": 1080,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/b0cbd855f924d0f6526b33ad1a77acd5.png",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/wide-cinematic-shot-of-a-canadian-export-bHqeg6.png",
+      "sourceBytes": 1951951,
+      "requestedSize": {
+        "width": 1920,
+        "height": 1080,
+        "fit": "cover"
+      }
+    }
+  },
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-horizontal-091ce707.jpg",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-horizontal-091ce707.jpg",
+    "naturalOrientation": "horizontal"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-favicon-2ace9c3e.png",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-favicon-2ace9c3e.png"
+  },
+  "logo/primary": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-primary-c39c19ad.png",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-primary-c39c19ad.png",
+    "naturalOrientation": "square"
+  },
+  "logo/vertical": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/logo-vertical-8dde1c2b.png",
+    "lightSurfaceUrl": "/airo-assets/uploads/logo-vertical-8dde1c2b.png",
+    "naturalOrientation": "vertical"
+  },
+  "pages/home/category-transmisiones-europeas": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2282268703",
+    "requestedSize": {
+      "width": 600,
+      "height": 375,
+      "fit": "cover"
+    }
+  },
+  "pages/home/category-motores-japoneses": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/used-japanese-4-cylinder-engine-2012-202-l9Aihr.png",
+    "requestedSize": {
+      "width": 600,
+      "height": 375,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/bd654f15225dba03dc636c645f2d67e2.png",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/used-japanese-4-cylinder-engine-2012-202-l9Aihr.png",
+      "sourceBytes": 1398425,
+      "requestedSize": {
+        "width": 600,
+        "height": 375,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/home/category-motores-americanos": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/used-american-v6-engine-2012-2021-remove-tpr6i8.png",
+    "requestedSize": {
+      "width": 600,
+      "height": 375,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/da0c6abf3191d3d95b80d3d625f45c61.png",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/used-american-v6-engine-2012-2021-remove-tpr6i8.png",
+      "sourceBytes": 1327035,
+      "requestedSize": {
+        "width": 600,
+        "height": 375,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/home/category-motores-europeos": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/used-european-4-cylinder-engine-2012-202-r9O7fT.png",
+    "requestedSize": {
+      "width": 600,
+      "height": 375,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/dd5dc0d745d3c24be85404e81c754369.png",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/used-european-4-cylinder-engine-2012-202-r9O7fT.png",
+      "sourceBytes": 1235662,
+      "requestedSize": {
+        "width": 600,
+        "height": 375,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/home/category-motores-coreanos-2": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/professional-automotive-photo-of-a-2015--hBPW59.png"
+  },
+  "pages/home/category-motores-coreanos": {
+    "mediaType": "generated",
+    "currentUrl": "/airo-assets/uploads/used-korean-4-cylinder-engine-2012-2021--YsppGh.png"
+  }
+}

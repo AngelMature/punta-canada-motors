@@ -1,0 +1,93 @@
+# =============================================================================
+# Punta Canada Motors — Configuración Apache (.htaccess) para GoDaddy Hosting
+# Dominio oficial: https://puntacanadamotors.com
+# =============================================================================
+
+Options -Indexes
+
+# 1. Bloquear acceso web directo a archivos sensibles (.htaccess, .md, .jsonl, .log, config.php)
+<FilesMatch "(^\.|^config\.php$|^GUIA-IMAGENES\.txt$|\.(?:md|jsonl|log)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 2. Forzar HTTPS y redirigir www.puntacanadamotors.com -> puntacanadamotors.com
+  RewriteCond %{HTTP_HOST} ^www\.puntacanadamotors\.com$ [NC]
+  RewriteRule ^ https://puntacanadamotors.com%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} !^(?:localhost|127\.0\.0\.1)(?::\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # 3. Bloquear rutas internas y datos privados (data/inventario.json permanece público)
+  RewriteRule ^(?:api/config\.php|api/lib/|data/respaldos/|data/\.rate_limits/|data/.*\.jsonl$) - [F,L,NC]
+  RewriteRule (?:^|/)\.(?!well-known/) - [F,L,NC]
+  RewriteRule \.(?:md|jsonl|log)$ - [F,L,NC]
+
+  # 4. Endpoints PHP del sitio
+  RewriteRule ^api/contact/solicitud-pieza/?$ api/contact.php [L,QSA]
+  RewriteRule ^api/inventory/?$ api/inventory.php [L,QSA]
+  RewriteRule ^api/track/?$ api/track.php [L,QSA]
+
+  # 5. Fotos por pieza: si /images/piezas/[ID].jpg aún no existe, servir imagen discreta por defecto
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^images/piezas/[^/]+\.(?:jpg|jpeg|png|webp)$ images/pieza-default.jpg [L,NC]
+
+  # 6. Servir archivos reales existentes directamente
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Evitar devolver index.html ante recursos estáticos inexistentes
+  RewriteRule \.(?:css|js|mjs|jpg|jpeg|png|gif|webp|svg|ico|json|woff2?|ttf)$ - [R=404,L,NC]
+
+  # 7. Navegación SPA (React Router): /, /catalogo, /nosotros, /contacto, /admin
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Compresión GZIP
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# Políticas de caché diferenciadas
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType text/javascript "access plus 1 hour"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>
+
+# Ajustes finos de caché y encabezados de seguridad
+<IfModule mod_setenvif.c>
+  # Imágenes principales en /images/ -> 1 semana (604800s) para que al reemplazarlas por FTP se actualicen pronto
+  SetEnvIf Request_URI "^/images/" PCM_MAIN_IMAGE=1
+  # Bundles compilados con hash en /assets/ -> 1 año inmutable
+  SetEnvIf Request_URI "^/assets/.*\.(?:js|css)$" PCM_HASHED_ASSET=1
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=604800" env=PCM_MAIN_IMAGE
+  Header set Cache-Control "public, max-age=31536000, immutable" env=PCM_HASHED_ASSET
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>

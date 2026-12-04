@@ -1,0 +1,225 @@
+{
+  "hero": {
+    "headline": "Importamos desde Canadá a República Dominicana",
+    "subheadline": "Cientos de motores y transmisiones por contenedor marítimo",
+    "description": "Exportamos directamente desde puertos canadienses — cientos de motores y transmisiones usados en buen estado para Honda, Jeep, Nissan, Kia, Mercedes y más. Entrega por barco hasta República Dominicana.",
+    "cta": "Solicitar una Pieza",
+    "ctaSecondary": "Ver Catálogo"
+  },
+  "categoriesTitle": "Nuestras Categorías",
+  "categoriesSubtitle": "Motores y transmisiones americanos, japoneses, europeos y coreanos importados directamente desde Canadá",
+  "categories": [
+    {
+      "id": "cat-1",
+      "title": "Motores Americanos",
+      "badge": "EE.UU. & Canadá",
+      "description": "Motores V6 y 4 cil para camiones y autos americanos 2012-2021. Ford, Chevrolet, Dodge y Jeep. Importados directamente desde Canadá.",
+      "specs": [
+        "Ford F-150 / Mustang / Explorer",
+        "Chevrolet Silverado / Camaro",
+        "Dodge Ram / Charger",
+        "Jeep Grand Cherokee / Wrangler"
+      ],
+      "cta": "Solicitar Motor",
+      "imageSlot": "pages/home/category-motores-americanos"
+    },
+    {
+      "id": "cat-2",
+      "title": "Motores Japoneses",
+      "badge": "Japón & Asia",
+      "description": "Motores 4 cil y V6 para vehículos japoneses 2012-2021. Toyota, Nissan, Honda, Mazda y Subaru. Unidades usadas seleccionadas en origen.",
+      "specs": [
+        "Toyota Camry / Tacoma / RAV4",
+        "Nissan Altima / Frontier / Pathfinder",
+        "Honda Accord / CR-V / Pilot",
+        "Mazda CX-5 / Subaru Outback"
+      ],
+      "cta": "Solicitar Motor",
+      "imageSlot": "pages/home/category-motores-japoneses"
+    },
+    {
+      "id": "cat-3",
+      "title": "Motores Europeos",
+      "badge": "Europa & Premium",
+      "description": "Motores 4 cil y V6 para vehículos europeos 2012-2021. BMW, Mercedes-Benz, Volkswagen, Audi y Volvo. Importados directamente desde Canadá.",
+      "specs": [
+        "BMW Serie 3 / Serie 5 / X5",
+        "Mercedes-Benz C / E / GLE Class",
+        "Volkswagen Passat / Tiguan / Golf",
+        "Audi A4 / A6 / Q5 · Volvo XC60"
+      ],
+      "cta": "Solicitar Motor",
+      "imageSlot": "pages/home/category-motores-europeos"
+    },
+    {
+      "id": "cat-6",
+      "title": "Motores Coreanos",
+      "badge": "Corea & Hyundai / Kia",
+      "description": "Motores 4 cil y V6 para vehículos coreanos 2012-2021. Hyundai y Kia: Santa Fe, Tucson, Optima, Sorento y más. Importados desde Canadá.",
+      "specs": [
+        "Hyundai Santa Fe 2015 / Tucson",
+        "Hyundai Sonata / Elantra",
+        "Kia Optima / Sorento",
+        "Kia Sportage / Soul"
+      ],
+      "cta": "Solicitar Motor",
+      "imageSlot": "pages/home/category-motores-coreanos"
+    },
+    {
+      "id": "cat-4",
+      "title": "Transmisiones",
+      "badge": "Automáticas & Manuales",
+      "description": "Transmisiones automáticas y manuales 2012-2021 para vehículos americanos, japoneses, europeos y coreanos. Unidades usadas seleccionadas en origen.",
+      "specs": [
+        "Transmisiones automáticas",
+        "Transmisiones manuales",
+        "Cajas de velocidades CVT",
+        "Diferenciales y ejes"
+      ],
+      "cta": "Solicitar Transmisión",
+      "imageSlot": "pages/home/category-transmisiones"
+    },
+    {
+      "id": "cat-5",
+      "title": "Otras Piezas",
+      "badge": "Suspensión & Más",
+      "description": "Suspensión, frenos, dirección, diferencial y más piezas mecánicas 2012-2021 para todo tipo de vehículos americanos, japoneses, europeos y coreanos.",
+      "specs": [
+        "Suspensión delantera/trasera",
+        "Sistemas de frenos",
+        "Dirección hidráulica",
+        "Turbo y componentes de motor"
+      ],
+      "cta": "Solicitar Pieza",
+      "imageSlot": "pages/home/category-piezas"
+    }
+  ],
+  "howItWorks": {
+    "title": "Cómo Funciona",
+    "subtitle": "Simple, rápido y confiable",
+    "steps": [
+      {
+        "id": "step-1",
+        "number": "01",
+        "title": "Nos Contactas",
+        "description": "Escríbenos con la marca, modelo, año de tu vehículo y la pieza que necesitas. Le responderemos por correo o WhatsApp."
+      },
+      {
+        "id": "step-2",
+        "number": "02",
+        "title": "Localizamos en Canadá",
+        "description": "Buscamos la pieza exacta en nuestro inventario de cientos de motores y transmisiones disponibles en Canadá. Calidad verificada y precio competitivo."
+      },
+      {
+        "id": "step-3",
+        "number": "03",
+        "title": "Enviamos por Barco",
+        "description": "Cargamos tu pieza en contenedor marítimo desde Canadá hasta República Dominicana. Seguro, rápido y sin complicaciones hasta Punta Cana."
+      }
+    ]
+  },
+  "advantages": {
+    "title": "¿Por Qué Elegirnos?",
+    "items": [
+      {
+        "id": "adv-1",
+        "stat": "🚢",
+        "label": "Envío marítimo Canadá → RD",
+        "description": "Exportamos por contenedor desde puertos canadienses directamente a República Dominicana. Cientos de piezas por envío."
+      },
+      {
+        "id": "adv-2",
+        "stat": "CA",
+        "label": "Marcas disponibles",
+        "description": "Honda, Jeep, Nissan, Kia, Mercedes, Toyota, Ford y más. Motores y transmisiones 2012-2022 en buen estado."
+      },
+      {
+        "id": "adv-3",
+        "stat": "RD",
+        "label": "Cotización rápida",
+        "description": "Atención personalizada en español, francés e inglés."
+      },
+      {
+        "id": "adv-4",
+        "stat": "✓",
+        "label": "Piezas verificadas",
+        "description": "Cada motor y transmisión es inspeccionado antes del envío. Revisión física antes de cada despacho."
+      }
+    ]
+  },
+  "brands": {
+    "title": "Marcas que Trabajamos",
+    "items": [
+      {
+        "id": "brand-1",
+        "name": "Toyota"
+      },
+      {
+        "id": "brand-2",
+        "name": "Ford"
+      },
+      {
+        "id": "brand-3",
+        "name": "Chevrolet"
+      },
+      {
+        "id": "brand-4",
+        "name": "Nissan"
+      },
+      {
+        "id": "brand-5",
+        "name": "Honda"
+      },
+      {
+        "id": "brand-6",
+        "name": "Dodge"
+      },
+      {
+        "id": "brand-7",
+        "name": "Jeep"
+      },
+      {
+        "id": "brand-8",
+        "name": "Hyundai"
+      },
+      {
+        "id": "brand-9",
+        "name": "Kia"
+      },
+      {
+        "id": "brand-10",
+        "name": "BMW"
+      },
+      {
+        "id": "brand-11",
+        "name": "Mercedes"
+      },
+      {
+        "id": "brand-12",
+        "name": "Volkswagen"
+      },
+      {
+        "id": "brand-13",
+        "name": "Audi"
+      },
+      {
+        "id": "brand-14",
+        "name": "Mazda"
+      },
+      {
+        "id": "brand-15",
+        "name": "Subaru"
+      },
+      {
+        "id": "brand-16",
+        "name": "Volvo"
+      }
+    ]
+  },
+  "cta": {
+    "title": "¿Necesita un Motor o Transmisión?",
+    "description": "Díganos qué necesita y lo buscamos en Canadá. Lo enviamos por barco directamente a República Dominicana. Precios competitivos, piezas verificadas.",
+    "email": "info@puntacanadamotors.com",
+    "button": "Contáctenos Ahora"
+  }
+}

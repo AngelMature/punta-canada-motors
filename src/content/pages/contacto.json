@@ -1,0 +1,37 @@
+{
+  "MARCAS": [
+    "Ford",
+    "Chevrolet",
+    "Dodge",
+    "Jeep",
+    "GMC",
+    "Chrysler",
+    "Toyota",
+    "Honda",
+    "Nissan",
+    "Hyundai",
+    "Kia",
+    "Mazda",
+    "Subaru",
+    "Mitsubishi",
+    "BMW",
+    "Mercedes-Benz",
+    "Volkswagen",
+    "Audi",
+    "Volvo",
+    "Land Rover",
+    "Otra"
+  ],
+  "TIPOS_PIEZA": [
+    "Motor completo",
+    "Transmisión automática",
+    "Transmisión manual",
+    "Diferencial",
+    "Caja de dirección",
+    "Suspensión",
+    "Turbocompresor",
+    "Compresor A/C",
+    "Bomba de dirección",
+    "Otra pieza"
+  ]
+}

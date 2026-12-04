@@ -1,0 +1,273 @@
+{
+  "hero": {
+    "title": "Catálogo de Piezas",
+    "subtitle": "Motores, transmisiones y piezas mecánicas importadas directamente desde Canadá"
+  },
+  "categories": [
+    {
+      "id": "cat-motores-americanos",
+      "slug": "motores-americanos",
+      "title": "Motores Americanos",
+      "badge": "EE.UU. & Canadá",
+      "description": "Motores V6 y V8 para camiones y autos americanos. Importados directamente desde Canadá revisados antes del envío.",
+      "image": "/images/cat-motores-americanos.jpg",
+      "items": [
+        {
+          "id": "m-am-1",
+          "name": "Motor Ford F-150 5.0L V8",
+          "year": "2015–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-am-2",
+          "name": "Motor Chevrolet Silverado 5.3L V8",
+          "year": "2014–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-am-3",
+          "name": "Motor Dodge Ram 3.6L Pentastar V6",
+          "year": "2013–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-am-4",
+          "name": "Motor Jeep Grand Cherokee 3.6L V6",
+          "year": "2014–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-am-5",
+          "name": "Motor Ford Explorer 3.5L EcoBoost",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-am-6",
+          "name": "Motor Chevrolet Camaro 6.2L V8",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        }
+      ]
+    },
+    {
+      "id": "cat-motores-japoneses",
+      "slug": "motores-japoneses",
+      "title": "Motores Japoneses",
+      "badge": "Japón & Asia",
+      "description": "Motores 4 cilindros y V6 para vehículos japoneses. Piezas usadas seleccionadas e importadas desde Canadá.",
+      "image": "/images/cat-motores-japoneses.jpg",
+      "items": [
+        {
+          "id": "m-jp-1",
+          "name": "Motor Honda CR-V 2.4L i-VTEC",
+          "year": "2015–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-jp-2",
+          "name": "Motor Toyota Camry 2.5L 4 cil.",
+          "year": "2015–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-jp-3",
+          "name": "Motor Nissan Altima 2.5L QR25",
+          "year": "2014–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-jp-4",
+          "name": "Motor Toyota Tacoma 3.5L V6",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-jp-5",
+          "name": "Motor Honda Accord 1.5L Turbo",
+          "year": "2018–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-jp-6",
+          "name": "Motor Hyundai Tucson 2.0L 4 cil.",
+          "year": "2016–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        }
+      ]
+    },
+    {
+      "id": "cat-motores-europeos",
+      "slug": "motores-europeos",
+      "title": "Motores Europeos",
+      "badge": "Europa & Premium",
+      "description": "Motores para vehículos europeos de alta gama. BMW, Mercedes-Benz, Volkswagen y Audi importados desde Canadá.",
+      "image": "/images/cat-motores-europeos.jpg",
+      "items": [
+        {
+          "id": "m-eu-1",
+          "name": "Motor BMW Serie 3 2.0L TwinPower",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-eu-2",
+          "name": "Motor Mercedes-Benz C300 2.0L Turbo",
+          "year": "2015–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-eu-3",
+          "name": "Motor Volkswagen Passat 1.8L TSI",
+          "year": "2015–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-eu-4",
+          "name": "Motor Audi A4 2.0L TFSI",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-eu-5",
+          "name": "Motor BMW X5 3.0L 6 cil.",
+          "year": "2015–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "m-eu-6",
+          "name": "Motor Mercedes-Benz GLE 3.0L V6",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        }
+      ]
+    },
+    {
+      "id": "cat-transmisiones",
+      "slug": "transmisiones",
+      "title": "Transmisiones",
+      "badge": "Automáticas & Manuales",
+      "description": "Transmisiones automáticas y manuales para todo tipo de vehículos americanos, japoneses y europeos.",
+      "image": "/images/cat-transmisiones.jpg",
+      "items": [
+        {
+          "id": "t-1",
+          "name": "Transmisión Ford F-150 6R80 Automática",
+          "year": "2015–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "t-2",
+          "name": "Transmisión Toyota Camry U760E CVT",
+          "year": "2015–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "t-3",
+          "name": "Transmisión Honda CR-V CVT",
+          "year": "2017–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "t-4",
+          "name": "Transmisión BMW ZF 8HP Automática",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "t-5",
+          "name": "Transmisión Dodge Ram 8HP70 Automática",
+          "year": "2014–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "t-6",
+          "name": "Transmisión Nissan Frontier Manual 6 vel.",
+          "year": "2015–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        }
+      ]
+    },
+    {
+      "id": "cat-otras-piezas",
+      "slug": "otras-piezas",
+      "title": "Otras Piezas",
+      "badge": "Suspensión & Más",
+      "description": "Suspensión, frenos, dirección, diferencial y más piezas mecánicas para todo tipo de vehículos.",
+      "image": "/images/cat-otras-piezas.jpg",
+      "items": [
+        {
+          "id": "p-1",
+          "name": "Diferencial trasero Ford F-150",
+          "year": "2015–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "p-2",
+          "name": "Caja de dirección Toyota Tacoma",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "p-3",
+          "name": "Suspensión delantera Honda CR-V",
+          "year": "2017–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "p-4",
+          "name": "Turbocompresor BMW Serie 3",
+          "year": "2016–2022",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "p-5",
+          "name": "Compresor A/C Chevrolet Silverado",
+          "year": "2015–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        },
+        {
+          "id": "p-6",
+          "name": "Bomba de dirección hidráulica Nissan",
+          "year": "2014–2021",
+          "condition": "Usado verificado",
+          "origin": "Canadá"
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "title": "¿No Encuentra lo que Busca?",
+    "description": "Cuéntenos la marca, modelo y año de su vehículo. Buscamos la pieza exacta en Canadá.",
+    "button": "Solicitar una Pieza"
+  }
+}

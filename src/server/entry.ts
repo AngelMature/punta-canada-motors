@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import contact__formName__post from "./api/contact/[formName]/POST";
 import health__get from "./api/health/GET";
 // </api-imports>
+import { registerPcmNodeRoutes } from "./pcm-node-api";
 import { seoRoutes } from "../lib/seo-routes";
 import {
 	loadAdSenseRuntimeConfig,
@@ -248,6 +249,8 @@ const app = express();
 // existing trust-proxy config; direct header reads would let a client spoof
 // the sitemap origin in robots.txt.
 app.set("trust proxy", true);
+
+registerPcmNodeRoutes(app);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

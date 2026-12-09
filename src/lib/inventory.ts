@@ -52,26 +52,117 @@ interface TypeDef {
 }
 
 const TYPES: Record<string, TypeDef> = {
+  // Motores y componentes de motor (100-199)
   '100': { cat: 'motores', tipo: 'Motor Completo', fem: false, sided: false },
+  '101': { cat: 'componentes-motor', tipo: 'Bloque de Motor', fem: false, sided: false },
+  '105': { cat: 'componentes-motor', tipo: 'Culata / Cabezote de Motor', fem: true, sided: false },
   '111': { cat: 'componentes-motor', tipo: 'Cárter de Aceite', fem: false, sided: false },
+  '115': { cat: 'componentes-motor', tipo: 'Múltiple de Admisión', fem: false, sided: false },
+  '118': { cat: 'componentes-motor', tipo: 'Múltiple de Escape', fem: false, sided: false },
+  '125': { cat: 'componentes-motor', tipo: 'Turbocompresor', fem: false, sided: false },
+  '130': { cat: 'componentes-motor', tipo: 'Cuerpo de Aceleración', fem: false, sided: false },
+  '145': { cat: 'componentes-motor', tipo: 'Bomba de Combustible', fem: true, sided: false },
+  '155': { cat: 'componentes-motor', tipo: 'Radiador', fem: false, sided: false },
+  '160': { cat: 'componentes-motor', tipo: 'Abanico / Ventilador de Radiador', fem: false, sided: false },
+  '175': { cat: 'componentes-motor', tipo: 'Compresor de Aire Acondicionado', fem: false, sided: false },
+  '180': { cat: 'componentes-motor', tipo: 'Condensador de Aire Acondicionado', fem: false, sided: false },
+
+  // Transmisiones y cajas de transferencia (200-239)
   '200': { cat: 'transmisiones', tipo: 'Transmisión', fem: true, sided: false },
+  '230': { cat: 'transmisiones', tipo: 'Caja de Transferencia (Transfer Case)', fem: true, sided: false },
+
+  // Tren motriz, suspensión, dirección y frenos (240-449)
+  '242': { cat: 'tren-motriz', tipo: 'Puente / Subchasis de Suspensión (K-Frame)', fem: false, sided: false },
+  '250': { cat: 'tren-motriz', tipo: 'Diferencial Delantero', fem: false, sided: false },
   '255': { cat: 'tren-motriz', tipo: 'Diferencial Trasero (Puente)', fem: false, sided: false },
   '280': { cat: 'tren-motriz', tipo: 'Punta de Eje', fem: true, sided: true },
   '290': { cat: 'tren-motriz', tipo: 'Cardán Delantero', fem: false, sided: false },
   '295': { cat: 'tren-motriz', tipo: 'Cardán Trasero', fem: false, sided: false },
+  '310': { cat: 'tren-motriz', tipo: 'Mangueta / Portamaza (Spindle)', fem: true, sided: true },
   '315': { cat: 'tren-motriz', tipo: 'Rodamiento de Rueda (Maza)', fem: false, sided: true },
+  '317': { cat: 'tren-motriz', tipo: 'Caliper de Freno', fem: false, sided: true },
   '320': { cat: 'electronica-arranque', tipo: 'Módulo ABS', fem: false, sided: false },
+  '330': { cat: 'tren-motriz', tipo: 'Bomba de Freno / Booster', fem: true, sided: false },
   '400': { cat: 'tren-motriz', tipo: 'Cremallera de Dirección', fem: true, sided: false },
+  '405': { cat: 'tren-motriz', tipo: 'Bomba de Dirección', fem: true, sided: false },
+  '410': { cat: 'tren-motriz', tipo: 'Columna de Dirección', fem: true, sided: false },
+  '420': { cat: 'tren-motriz', tipo: 'Brazo de Control / Catre', fem: false, sided: true },
+  '430': { cat: 'tren-motriz', tipo: 'Amortiguador / Strut de Suspensión', fem: false, sided: true },
+  '435': { cat: 'tren-motriz', tipo: 'Suspensión Trasera Completa', fem: true, sided: false },
   '441': { cat: 'tren-motriz', tipo: 'Muelles Traseros (Ballestas)', fem: true, sided: false },
+
+  // Electrónica, encendido, arranque y audio (450-599, 870)
+  '450': { cat: 'electronica-arranque', tipo: 'Alternador', fem: false, sided: false },
   '455': { cat: 'electronica-arranque', tipo: 'Motor de Arranque', fem: false, sided: false },
+  '460': { cat: 'electronica-arranque', tipo: 'Distribuidor de Encendido', fem: false, sided: false },
+  '475': { cat: 'electronica-arranque', tipo: 'Bobina de Encendido', fem: true, sided: false },
+  '500': { cat: 'electronica-arranque', tipo: 'Motor de Limpiaparabrisas', fem: false, sided: false },
   '550': { cat: 'electronica-arranque', tipo: 'Computadora ECM', fem: true, sided: false },
+  '552': { cat: 'electronica-arranque', tipo: 'Piezas de Inyección Electrónica', fem: true, sided: false },
+  '560': { cat: 'electronica-arranque', tipo: 'Tablero / Clúster de Instrumentos', fem: false, sided: false },
+  '870': { cat: 'electronica-arranque', tipo: 'Radio / Equipo de Audio y Video', fem: false, sided: false },
+
+  // Carrocería e iluminación (600-999)
+  '600': { cat: 'carroceria-iluminacion', tipo: 'Parachoques Delantero (Bumper)', fem: false, sided: false },
+  '610': { cat: 'carroceria-iluminacion', tipo: 'Parrilla Frontal', fem: true, sided: false },
   '630': { cat: 'carroceria-iluminacion', tipo: 'Faro Delantero', fem: false, sided: true },
+  '635': { cat: 'carroceria-iluminacion', tipo: 'Luz Antiniebla', fem: true, sided: true },
+  '640': { cat: 'carroceria-iluminacion', tipo: 'Bonete / Capó', fem: false, sided: false },
+  '641': { cat: 'carroceria-iluminacion', tipo: 'Bisagras de Bonete', fem: true, sided: true },
+  '650': { cat: 'carroceria-iluminacion', tipo: 'Guardalodo Delantero', fem: false, sided: true },
   '700': { cat: 'carroceria-iluminacion', tipo: 'Puerta Delantera', fem: true, sided: true },
   '705': { cat: 'carroceria-iluminacion', tipo: 'Elevavidrios de Puerta Delantera', fem: false, sided: true },
+  '715': { cat: 'carroceria-iluminacion', tipo: 'Espejo Retrovisor Lateral', fem: false, sided: true },
   '730': { cat: 'carroceria-iluminacion', tipo: 'Puerta Trasera', fem: true, sided: true },
+  '735': { cat: 'carroceria-iluminacion', tipo: 'Elevavidrios de Puerta Trasera', fem: false, sided: true },
+  '900': { cat: 'carroceria-iluminacion', tipo: 'Parachoques Trasero (Bumper)', fem: false, sided: false },
+  '905': { cat: 'carroceria-iluminacion', tipo: 'Techo / Capota', fem: false, sided: false },
   '930': { cat: 'carroceria-iluminacion', tipo: 'Luz Trasera (Mica)', fem: true, sided: true },
   '940': { cat: 'carroceria-iluminacion', tipo: 'Compuerta / Baúl Trasero', fem: true, sided: false },
 };
+
+function fallbackTypeDef(catCode: string, catName: string): TypeDef {
+  const num = parseInt(catCode, 10) || 0;
+  let cat: CategoryId = 'componentes-motor';
+  if (num === 100) cat = 'motores';
+  else if (num >= 200 && num < 240) cat = 'transmisiones';
+  else if (num >= 240 && num < 450) cat = 'tren-motriz';
+  else if ((num >= 450 && num < 600) || (num >= 850 && num < 900)) cat = 'electronica-arranque';
+  else if (num >= 600) cat = 'carroceria-iluminacion';
+
+  const translated = catName
+    .toLowerCase()
+    .replace(/\bmoteur\b/g, 'motor')
+    .replace(/\btransmission\b/g, 'transmisión')
+    .replace(/\bboitier de transfert\b/g, 'caja de transferencia')
+    .replace(/\bsuspension\b/g, 'suspensión')
+    .replace(/\bdirection\b/g, 'dirección')
+    .replace(/\bfrein\b/g, 'freno')
+    .replace(/\balternateur\b/g, 'alternador')
+    .replace(/\bdemarreur\b/g, 'motor de arranque')
+    .replace(/\bbobine d'allumage\b/g, 'bobina de encendido')
+    .replace(/\bdistributeur\b/g, 'distribuidor')
+    .replace(/\bmodule electronique\b/g, 'módulo electrónico')
+    .replace(/\binjection electronique\b/g, 'inyección electrónica')
+    .replace(/\bphare\b/g, 'faro')
+    .replace(/\bfeu rouge\b/g, 'luz trasera')
+    .replace(/\bporte\b/g, 'puerta')
+    .replace(/\bpare-?chocs?\b/g, 'parachoques')
+    .replace(/\bcapot\b/g, 'bonete')
+    .replace(/\baile\b/g, 'guardalodo')
+    .replace(/\bmiroir\b|\bretroviseur\b/g, 'espejo')
+    .replace(/\bavant\b|\bav\.\b/g, 'delantero')
+    .replace(/\barriere\b|\barr\.?\b/g, 'trasero')
+    .replace(/\bassemblee?s?\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const tipo = translated
+    ? translated.charAt(0).toUpperCase() + translated.slice(1)
+    : `Pieza automotriz (${catCode})`;
+
+  return { cat, tipo, fem: false, sided: true };
+}
 
 const MAKE_MAP: Record<string, string> = {
   'MERCEDES': 'Mercedes-Benz',
@@ -237,8 +328,8 @@ export function buildItems(records: RawProgipacRecord[], contenedor: string): { 
   const unknown = new Set<string>();
   const items: InventoryItem[] = [];
   for (const r of records) {
-    const def = TYPES[r.catCode];
-    if (!def) { unknown.add(`${r.catCode} ${r.catName}`); continue; }
+    const def = TYPES[r.catCode] ?? fallbackTypeDef(r.catCode, r.catName);
+    if (!TYPES[r.catCode]) unknown.add(`${r.catCode} ${r.catName}`);
     const { marca, modelo } = normalizeVehicle(r);
     const detalles = translateSpec(r.spec, r.catCode);
     let tipo = def.tipo;

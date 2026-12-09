@@ -103,7 +103,7 @@ export async function extractProgipacTextFromPdf(
       let t = '';
       const strs = b[1].matchAll(/<([0-9a-fA-F]+)>|\(((?:\\.|[^\\)])*)\)/g);
       for (const p of strs) t += p[1] !== undefined ? hexToBytes(p[1]) : unescapePdf(p[2]);
-      if (t.includes('[PRG-')) parts.push(latin1ToText(t));
+      if (t.includes('[PRG-') || /\[\d{4,7}\]/.test(t)) parts.push(latin1ToText(t));
     }
   }
   onProgress?.(ranges.length, ranges.length);
@@ -125,12 +125,19 @@ export function parseProgipacText(text: string): { records: RawProgipacRecord[];
   for (let i = 0; i < heads.length; i++) {
     const h = heads[i];
     const chunk = text.slice(h.end, i + 1 < heads.length ? heads[i + 1].idx : text.length);
-    const prgPos = chunk.indexOf(`[PRG-${h.id}]`);
+    const prgTag = `[PRG-${h.id}]`;
+    const numTag = `[${h.id}]`;
+    let prgPos = chunk.indexOf(prgTag);
+    let tagLen = prgTag.length;
+    if (prgPos < 0) {
+      prgPos = chunk.indexOf(numTag);
+      tagLen = numTag.length;
+    }
     if (prgPos < 0) { skipped++; continue; }
     const pre = chunk.slice(0, prgPos);
     // El nombre de categoría es lo que sigue al último hueco de 2+ espacios (tras el stock del donante)
     const catName = pre.split(/\s{2,}/).pop()!.trim();
-    const after = chunk.slice(prgPos + `[PRG-${h.id}]`.length);
+    const after = chunk.slice(prgPos + tagLen);
     const cm = after.match(/^(\d{3}) - /);
     if (!cm || !catName) { skipped++; continue; }
     let body = after.slice(cm[0].length);

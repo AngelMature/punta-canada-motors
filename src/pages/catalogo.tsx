@@ -14,6 +14,8 @@ import {
   Lightbulb,
   Wrench,
   Loader2,
+  X,
+  ArrowUpDown,
 } from 'lucide-react';
 import { CATEGORIES, type CategoryId, type InventoryItem } from '@/lib/inventory';
 import { SITE_URL, buildWhatsAppUrl } from '@/lib/site-config';
@@ -44,10 +46,32 @@ const selectCls =
 const labelCls =
   'block font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-1.5';
 
+const SIDE_OPTIONS = [
+  { id: 'derecho', label: 'Derecho (Pasajero)' },
+  { id: 'izquierdo', label: 'Izquierdo (Conductor)' },
+  { id: 'delantero', label: 'Delantero' },
+  { id: 'trasero', label: 'Trasero' },
+] as const;
+
+type SideFilter = (typeof SIDE_OPTIONS)[number]['id'] | 'all';
+type SortMode = 'marca' | 'anio-desc' | 'anio-asc' | 'tipo';
+
+const DRIVETRAIN_TAGS = new Set([
+  'Automática',
+  'CVT',
+  'Mecánica',
+  'Tracción 4x4 / AWD',
+  'Tracción delantera',
+  'Tracción trasera',
+]);
+
 interface Indexed {
   item: InventoryItem;
   hay: string;
   completeVehicle: boolean;
+  sides: Set<string>;
+  displacement: string;
+  drivetrains: string[];
 }
 
 function PartCard({ item }: { item: InventoryItem }) {
@@ -208,6 +232,12 @@ export default function CatalogoPage() {
   const marcaParam = params.get('marca') ?? 'all';
   const modeloParam = params.get('modelo') ?? 'all';
   const anioParam = params.get('anio') ?? 'all';
+  const tipoParam = params.get('tipo') ?? 'all';
+  const ladoParam = params.get('lado') ?? 'all';
+  const motorParam = params.get('motor') ?? 'all';
+  const transmisionParam = params.get('transmision') ?? 'all';
+  const gradoParam = params.get('grado') ?? 'all';
+  const ordenParam = params.get('orden') ?? 'marca';
   const soloDisp = params.get('todas') !== '1';
 
   const [searchInput, setSearchInput] = useState(q);
@@ -230,19 +260,34 @@ export default function CatalogoPage() {
 
   const indexed: Indexed[] = useMemo(
     () =>
-      items.map((item) => ({
-        item,
-        completeVehicle: Boolean(item.marca && item.modelo && item.anio),
-        hay: normalizeText(
-          [item.id, item.nombre, item.tipo, item.marca, item.modelo, item.anio ?? '', item.detalles.join(' '), item.interchange]
-            .join(' ')
-            .replace(/-/g, ' ') +
-            ' ' +
-            item.id +
-            ' ' +
-            item.interchange
-        ),
-      })),
+      items.map((item) => {
+        const sides = new Set<string>();
+        const nombreNorm = normalizeText(item.nombre);
+        if (/\bderech[oa]\b/.test(nombreNorm)) sides.add('derecho');
+        if (/\bizquierd[oa]\b/.test(nombreNorm)) sides.add('izquierdo');
+        if (/\bdelanter[oa]\b/.test(nombreNorm) || item.detalles.includes('Delantera')) sides.add('delantero');
+        if (/\btraser[oa]\b/.test(nombreNorm) || item.detalles.includes('Trasera')) sides.add('trasero');
+
+        const displacement = item.detalles.find((d) => /^\d\.\dL$/.test(d)) ?? '';
+        const drivetrains = item.detalles.filter((d) => DRIVETRAIN_TAGS.has(d));
+
+        return {
+          item,
+          completeVehicle: Boolean(item.marca && item.modelo && item.anio),
+          sides,
+          displacement,
+          drivetrains,
+          hay: normalizeText(
+            [item.id, item.nombre, item.tipo, item.marca, item.modelo, item.anio ?? '', item.detalles.join(' '), item.interchange]
+              .join(' ')
+              .replace(/-/g, ' ') +
+              ' ' +
+              item.id +
+              ' ' +
+              item.interchange
+          ),
+        };
+      }),
     [items]
   );
 
@@ -283,17 +328,96 @@ export default function CatalogoPage() {
   const anio = anioParam !== 'all' && anios.includes(Number(anioParam)) ? anioParam : 'all';
 
   const cat: CategoryId | 'all' = CATEGORIES.some((c) => c.id === catParam) ? (catParam as CategoryId) : 'all';
+  const lado: SideFilter = SIDE_OPTIONS.some((s) => s.id === ladoParam) ? (ladoParam as SideFilter) : 'all';
+  const grado = gradoParam === 'A' || gradoParam === 'B' || gradoParam === 'C' ? gradoParam : 'all';
+  const orden: SortMode =
+    ordenParam === 'anio-desc' || ordenParam === 'anio-asc' || ordenParam === 'tipo' ? ordenParam : 'marca';
 
   const terms = useMemo(() => normalizeText(deferredQ).split(/\s+/).filter(Boolean), [deferredQ]);
-  const isCodeLookup = useMemo(() => /^(?:prg[\s-]?\d+|\d{3}-\d{2,6})/i.test(deferredQ.trim()), [deferredQ]);
+  const isCodeLookup = useMemo(() => /^(?:prg[\s-]?\d+|\d{3,4}-(?:\d{2,6}|spec))/i.test(deferredQ.trim()), [deferredQ]);
 
-  const matchesBase = (x: Indexed) => {
+  const matchesVehicleAndQuery = (x: Indexed) => {
     const it = x.item;
     if (soloDisp && it.estado === 'vendido') return false;
     if (marca !== 'all' && it.marca !== marca) return false;
     if (modelo !== 'all' && it.modelo !== modelo) return false;
     if (anio !== 'all' && String(it.anio) !== anio) return false;
     for (const t of terms) if (!x.hay.includes(t)) return false;
+    return true;
+  };
+
+  // Opciones dinámicas de filtros específicos de pieza según vehículo y categoría seleccionados
+  const tipoOptions = useMemo(() => {
+    const m = new Map<string, number>();
+    indexed.forEach((x) => {
+      if ((x.completeVehicle || isCodeLookup) && matchesVehicleAndQuery(x) && (cat === 'all' || x.item.cat === cat)) {
+        m.set(x.item.tipo, (m.get(x.item.tipo) ?? 0) + 1);
+      }
+    });
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indexed, soloDisp, marca, modelo, anio, terms, cat, isCodeLookup]);
+  const tipo = tipoParam !== 'all' && tipoOptions.some(([t]) => t === tipoParam) ? tipoParam : 'all';
+
+  const motorOptions = useMemo(() => {
+    const m = new Map<string, number>();
+    indexed.forEach((x) => {
+      if (
+        (x.completeVehicle || isCodeLookup) &&
+        matchesVehicleAndQuery(x) &&
+        (cat === 'all' || x.item.cat === cat) &&
+        (tipo === 'all' || x.item.tipo === tipo) &&
+        x.displacement
+      ) {
+        m.set(x.displacement, (m.get(x.displacement) ?? 0) + 1);
+      }
+    });
+    return [...m.entries()].sort((a, b) => parseFloat(a[0]) - parseFloat(b[0]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indexed, soloDisp, marca, modelo, anio, terms, cat, tipo, isCodeLookup]);
+  const motor = motorParam !== 'all' && motorOptions.some(([d]) => d === motorParam) ? motorParam : 'all';
+
+  const transmisionOptions = useMemo(() => {
+    const m = new Map<string, number>();
+    indexed.forEach((x) => {
+      if (
+        (x.completeVehicle || isCodeLookup) &&
+        matchesVehicleAndQuery(x) &&
+        (cat === 'all' || x.item.cat === cat) &&
+        (tipo === 'all' || x.item.tipo === tipo)
+      ) {
+        x.drivetrains.forEach((dt) => m.set(dt, (m.get(dt) ?? 0) + 1));
+      }
+    });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indexed, soloDisp, marca, modelo, anio, terms, cat, tipo, isCodeLookup]);
+  const transmision =
+    transmisionParam !== 'all' && transmisionOptions.some(([d]) => d === transmisionParam) ? transmisionParam : 'all';
+
+  const sideCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    indexed.forEach((x) => {
+      if (
+        (x.completeVehicle || isCodeLookup) &&
+        matchesVehicleAndQuery(x) &&
+        (cat === 'all' || x.item.cat === cat) &&
+        (tipo === 'all' || x.item.tipo === tipo)
+      ) {
+        x.sides.forEach((s) => m.set(s, (m.get(s) ?? 0) + 1));
+      }
+    });
+    return m;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [indexed, soloDisp, marca, modelo, anio, terms, cat, tipo, isCodeLookup]);
+
+  const matchesBase = (x: Indexed) => {
+    if (!matchesVehicleAndQuery(x)) return false;
+    if (tipo !== 'all' && x.item.tipo !== tipo) return false;
+    if (lado !== 'all' && !x.sides.has(lado)) return false;
+    if (motor !== 'all' && x.displacement !== motor) return false;
+    if (transmision !== 'all' && !x.drivetrains.includes(transmision)) return false;
+    if (grado !== 'all' && x.item.grado !== grado) return false;
     return true;
   };
 
@@ -307,16 +431,25 @@ export default function CatalogoPage() {
     });
     return m;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [indexed, soloDisp, marca, modelo, anio, terms, isCodeLookup]);
+  }, [indexed, soloDisp, marca, modelo, anio, tipo, lado, motor, transmision, grado, terms, isCodeLookup]);
 
-  const results = useMemo(
-    () =>
-      indexed
-        .filter((x) => (x.completeVehicle || isCodeLookup) && matchesBase(x) && (cat === 'all' || x.item.cat === cat))
-        .map((x) => x.item),
+  const results = useMemo(() => {
+    const list = indexed
+      .filter((x) => (x.completeVehicle || isCodeLookup) && matchesBase(x) && (cat === 'all' || x.item.cat === cat))
+      .map((x) => x.item);
+
+    if (orden === 'anio-desc') {
+      return [...list].sort((a, b) => (b.anio ?? 0) - (a.anio ?? 0) || a.marca.localeCompare(b.marca));
+    }
+    if (orden === 'anio-asc') {
+      return [...list].sort((a, b) => (a.anio ?? 9999) - (b.anio ?? 9999) || a.marca.localeCompare(b.marca));
+    }
+    if (orden === 'tipo') {
+      return [...list].sort((a, b) => a.tipo.localeCompare(b.tipo) || a.marca.localeCompare(b.marca));
+    }
+    return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [indexed, soloDisp, marca, modelo, anio, terms, cat, isCodeLookup]
-  );
+  }, [indexed, soloDisp, marca, modelo, anio, tipo, lado, motor, transmision, grado, orden, terms, cat, isCodeLookup]);
 
   // Piezas sin marca, modelo o año completo: se agrupan aparte al final para no mostrar tarjetas vacías
   const groupedUnlisted = useMemo(() => {
@@ -332,13 +465,13 @@ export default function CatalogoPage() {
     }
     return [...map.entries()].sort((a, b) => b[1].length - a[1].length);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [indexed, soloDisp, marca, modelo, anio, terms, cat, isCodeLookup]);
+  }, [indexed, soloDisp, marca, modelo, anio, tipo, lado, motor, transmision, grado, terms, cat, isCodeLookup]);
 
   const unlistedTotal = useMemo(() => groupedUnlisted.reduce((acc, [, arr]) => acc + arr.length, 0), [groupedUnlisted]);
 
   useEffect(() => {
     setVisible(PAGE_SIZE);
-  }, [soloDisp, marca, modelo, anio, terms, cat]);
+  }, [soloDisp, marca, modelo, anio, tipo, lado, motor, transmision, grado, orden, terms, cat]);
 
   // Registro anónimo de búsquedas en /api/track (con retardo para no registrar cada tecla)
   useEffect(() => {
@@ -361,7 +494,31 @@ export default function CatalogoPage() {
   }, [status, deferredQ, cat, marca, modelo, anio, results.length]);
 
   const totalMatching = [...catCounts.values()].reduce((a, b) => a + b, 0);
-  const hasFilters = q !== '' || cat !== 'all' || marca !== 'all' || modelo !== 'all' || anio !== 'all' || !soloDisp;
+  const activeFilterChips = useMemo(() => {
+    const chips: Array<{ key: string; label: string; clear: () => void }> = [];
+    if (cat !== 'all') {
+      chips.push({
+        key: 'cat',
+        label: CATEGORIES.find((c) => c.id === cat)?.titulo ?? cat,
+        clear: () => update({ categoria: null, tipo: null }),
+      });
+    }
+    if (marca !== 'all') chips.push({ key: 'marca', label: `Marca: ${marca}`, clear: () => update({ marca: null, modelo: null, anio: null }) });
+    if (modelo !== 'all') chips.push({ key: 'modelo', label: `Modelo: ${modelo}`, clear: () => update({ modelo: null, anio: null }) });
+    if (anio !== 'all') chips.push({ key: 'anio', label: `Año: ${anio}`, clear: () => update({ anio: null }) });
+    if (tipo !== 'all') chips.push({ key: 'tipo', label: tipo, clear: () => update({ tipo: null }) });
+    if (lado !== 'all') {
+      const lbl = SIDE_OPTIONS.find((s) => s.id === lado)?.label ?? lado;
+      chips.push({ key: 'lado', label: `Posición: ${lbl}`, clear: () => update({ lado: null }) });
+    }
+    if (motor !== 'all') chips.push({ key: 'motor', label: `Motor: ${motor}`, clear: () => update({ motor: null }) });
+    if (transmision !== 'all') chips.push({ key: 'transmision', label: transmision, clear: () => update({ transmision: null }) });
+    if (grado !== 'all') chips.push({ key: 'grado', label: `Grado ${grado}`, clear: () => update({ grado: null }) });
+    return chips;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cat, marca, modelo, anio, tipo, lado, motor, transmision, grado]);
+
+  const hasFilters = q !== '' || activeFilterChips.length > 0 || !soloDisp;
   const reset = () => {
     setSearchInput('');
     setParams({}, { replace: true });
@@ -488,7 +645,7 @@ export default function CatalogoPage() {
                 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary bg-secondary px-3.5 py-2 rounded border border-border"
               >
                 <SlidersHorizontal size={14} aria-hidden="true" />
-                <span>Filtros</span>
+                <span>Filtros{activeFilterChips.length > 0 ? ` (${activeFilterChips.length})` : ''}</span>
                 <ChevronDown size={14} className={`transition-transform ${mobileFiltersOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
             </div>
@@ -550,6 +707,95 @@ export default function CatalogoPage() {
                         <option key={y} value={y}>{y}</option>
                       ))}
                     </select>
+                  </div>
+
+                  <div className="pt-3 border-t border-border space-y-4">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                      Especificación de la pieza
+                    </p>
+
+                    <div>
+                      <label htmlFor="f-tipo" className={labelCls}>Tipo de pieza</label>
+                      <select
+                        id="f-tipo"
+                        value={tipo}
+                        onChange={(e) => update({ tipo: e.target.value })}
+                        className={selectCls}
+                      >
+                        <option value="all">Todas las piezas ({tipoOptions.length})</option>
+                        {tipoOptions.map(([t, n]) => (
+                          <option key={t} value={t}>{t} ({n})</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {sideCounts.size > 0 && (
+                      <div>
+                        <label htmlFor="f-lado" className={labelCls}>Lado / Posición</label>
+                        <select
+                          id="f-lado"
+                          value={lado}
+                          onChange={(e) => update({ lado: e.target.value })}
+                          className={selectCls}
+                        >
+                          <option value="all">Cualquier posición</option>
+                          {SIDE_OPTIONS.filter((s) => (sideCounts.get(s.id) ?? 0) > 0).map((s) => (
+                            <option key={s.id} value={s.id}>
+                              {s.label} ({sideCounts.get(s.id)})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {motorOptions.length > 0 && (
+                      <div>
+                        <label htmlFor="f-motor" className={labelCls}>Cilindraje / Motor</label>
+                        <select
+                          id="f-motor"
+                          value={motor}
+                          onChange={(e) => update({ motor: e.target.value })}
+                          className={selectCls}
+                        >
+                          <option value="all">Todos los cilindrajes</option>
+                          {motorOptions.map(([d, n]) => (
+                            <option key={d} value={d}>{d} ({n})</option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    {transmisionOptions.length > 0 && (
+                      <div>
+                        <label htmlFor="f-transmision" className={labelCls}>Transmisión / Tracción</label>
+                        <select
+                          id="f-transmision"
+                          value={transmision}
+                          onChange={(e) => update({ transmision: e.target.value })}
+                          className={selectCls}
+                        >
+                          <option value="all">Todas</option>
+                          {transmisionOptions.map(([dt, n]) => (
+                            <option key={dt} value={dt}>{dt} ({n})</option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    <div>
+                      <label htmlFor="f-grado" className={labelCls}>Grado / Condición</label>
+                      <select
+                        id="f-grado"
+                        value={grado}
+                        onChange={(e) => update({ grado: e.target.value })}
+                        className={selectCls}
+                      >
+                        <option value="all">Todos los grados</option>
+                        <option value="A">Grado A (Excelente)</option>
+                        <option value="B">Grado B (Bueno)</option>
+                        <option value="C">Grado C (Funcional)</option>
+                      </select>
+                    </div>
                   </div>
 
                   <label className="flex items-center justify-between gap-2.5 text-sm text-foreground cursor-pointer pt-1">
@@ -655,11 +901,94 @@ export default function CatalogoPage() {
                   </div>
                 )}
 
+                {status === 'ready' && tipoOptions.length > 1 && (
+                  <div className="mb-5 bg-white rounded-md border border-border p-4">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2.5">
+                      {marca !== 'all'
+                        ? `Piezas disponibles para ${[marca, modelo !== 'all' ? modelo : '', anio !== 'all' ? anio : ''].filter(Boolean).join(' ')}`
+                        : 'Acceso rápido por tipo de pieza'}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => update({ tipo: null })}
+                        aria-pressed={tipo === 'all'}
+                        className={`text-xs font-medium px-3 py-1.5 rounded border transition-colors cursor-pointer ${
+                          tipo === 'all'
+                            ? 'bg-primary text-white border-primary'
+                            : 'bg-secondary text-foreground border-border hover:border-primary/50'
+                        }`}
+                      >
+                        Todas
+                      </button>
+                      {tipoOptions.slice(0, 12).map(([t, n]) => {
+                        const active = tipo === t;
+                        return (
+                          <button
+                            key={t}
+                            type="button"
+                            onClick={() => update({ tipo: active ? null : t })}
+                            aria-pressed={active}
+                            className={`text-xs font-medium px-3 py-1.5 rounded border transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-accent text-white border-accent'
+                                : 'bg-secondary text-foreground border-border hover:border-primary/50'
+                            }`}
+                          >
+                            {t} <span className={`font-mono text-[10px] ${active ? 'text-white/85' : 'text-muted-foreground'}`}>({n})</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {status === 'ready' && activeFilterChips.length > 0 && (
+                  <div className="mb-4 flex flex-wrap items-center gap-2">
+                    {activeFilterChips.map((chip) => (
+                      <button
+                        key={chip.key}
+                        type="button"
+                        onClick={chip.clear}
+                        className="inline-flex items-center gap-1.5 bg-white border border-border hover:border-accent text-xs font-medium text-foreground px-2.5 py-1 rounded transition-colors cursor-pointer"
+                      >
+                        <span>{chip.label}</span>
+                        <X size={12} className="text-muted-foreground" aria-hidden="true" />
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={reset}
+                      className="text-xs font-mono font-semibold text-accent hover:underline ml-1 cursor-pointer"
+                    >
+                      Limpiar todo
+                    </button>
+                  </div>
+                )}
+
                 {status === 'ready' && results.length > 0 && (
                   <>
-                    <p className="hidden lg:block font-mono text-xs text-muted-foreground mb-4" aria-live="polite">
-                      Mostrando {shown.length.toLocaleString('es-DO')} de {results.length.toLocaleString('es-DO')} piezas
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                      <p className="font-mono text-xs text-muted-foreground" aria-live="polite">
+                        Mostrando <strong className="text-foreground">{shown.length.toLocaleString('es-DO')}</strong> de{' '}
+                        <strong className="text-foreground">{results.length.toLocaleString('es-DO')}</strong> piezas
+                      </p>
+                      <label className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                        <ArrowUpDown size={13} aria-hidden="true" />
+                        <span className="font-mono uppercase tracking-wider text-[10px]">Ordenar:</span>
+                        <select
+                          aria-label="Ordenar resultados"
+                          value={orden}
+                          onChange={(e) => update({ orden: e.target.value === 'marca' ? null : e.target.value })}
+                          className="bg-white border border-border rounded px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
+                        >
+                          <option value="marca">Marca A–Z</option>
+                          <option value="anio-desc">Año: más reciente</option>
+                          <option value="anio-asc">Año: más antiguo</option>
+                          <option value="tipo">Tipo de pieza A–Z</option>
+                        </select>
+                      </label>
+                    </div>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {shown.map((item) => (
                         <li key={item.id}>

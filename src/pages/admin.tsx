@@ -170,7 +170,9 @@ function itemsFromCsv(text: string, contenedor: string): InventoryItem[] {
     .filter((i) => i.nombre);
 }
 
-async function postInventory(body: unknown): Promise<{ ok: boolean; error?: string; total?: number }> {
+async function postInventory(
+  body: unknown
+): Promise<{ ok: boolean; error?: string; total?: number; syncedToGitHub?: boolean; syncNote?: string }> {
   let res: Response;
   try {
     res = await fetch('/api/inventory', {
@@ -189,8 +191,20 @@ async function postInventory(body: unknown): Promise<{ ok: boolean; error?: stri
         'El servidor no tiene activo el guardado (falta api/inventory.php). Use "Descargar respaldo" y súbalo a data/inventario.json.',
     };
   }
-  const json = (await res.json()) as { ok?: boolean; error?: string; total?: number };
-  return { ok: res.ok && json.ok === true, error: json.error, total: json.total };
+  const json = (await res.json()) as {
+    ok?: boolean;
+    error?: string;
+    total?: number;
+    syncedToGitHub?: boolean;
+    syncNote?: string;
+  };
+  return {
+    ok: res.ok && json.ok === true,
+    error: json.error,
+    total: json.total,
+    syncedToGitHub: json.syncedToGitHub,
+    syncNote: json.syncNote,
+  };
 }
 
 async function fetchDemandStats(password: string, days: DaysFilter): Promise<{ stats?: DemandStats; error?: string }> {
@@ -427,9 +441,14 @@ export default function AdminPage() {
     setBusy(false);
     if (r.ok) {
       setDirty(false);
+      const syncSuffix = r.syncedToGitHub
+        ? ' Guardado permanente en GitHub.'
+        : r.syncNote
+          ? ` (Aviso respaldo GitHub: ${r.syncNote})`
+          : '';
       setMsg({
         type: 'ok',
-        text: `Publicado: ${r.total?.toLocaleString('es-DO')} piezas ya están visibles en el catálogo.`,
+        text: `Publicado: ${r.total?.toLocaleString('es-DO')} piezas ya están visibles en el catálogo.${syncSuffix}`,
       });
     } else setMsg({ type: 'error', text: r.error ?? 'No se pudo publicar.' });
   }

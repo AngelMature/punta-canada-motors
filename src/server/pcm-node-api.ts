@@ -162,7 +162,113 @@ async function rotateDemandaIfNeeded(dataDir: string): Promise<string> {
 	return file;
 }
 
+interface GitHubSyncConfig {
+	token: string;
+	repo: string;
+	branch: string;
+	filePath: string;
+}
+
+function resolveGitHubConfig(): GitHubSyncConfig | null {
+	const token = (process.env.PCM_GITHUB_TOKEN || process.env.GITHUB_TOKEN || "").trim();
+	if (!token) return null;
+	const repo = (process.env.PCM_GITHUB_REPO || "AngelMature/punta-canada-motors").trim();
+	const branch = (process.env.PCM_GITHUB_BRANCH || "main").trim();
+	return { token, repo, branch, filePath: "public/data/inventario.json" };
+}
+
+async function syncInventoryToGitHub(jsonContent: string, total: number): Promise<{ synced: boolean; error?: string }> {
+	const cfg = resolveGitHubConfig();
+	if (!cfg) return { synced: false };
+
+	const headers: Record<string, string> = {
+		Authorization: `Bearer ${cfg.token}`,
+		Accept: "application/vnd.github+json",
+		"User-Agent": "PuntaCanadaMotors-Admin",
+		"X-GitHub-Api-Version": "2022-11-28",
+	};
+
+	try {
+		// Obtener SHA actual vía Git Trees API (soporta archivos > 1 MB sin límite de Contents GET)
+		let sha: string | undefined;
+		const treeUrl = `https://api.github.com/repos/${cfg.repo}/git/trees/${encodeURIComponent(cfg.branch)}:public/data`;
+		const treeRes = await fetch(treeUrl, { headers, signal: AbortSignal.timeout(10000) });
+		if (treeRes.ok) {
+			const treeJson = (await treeRes.json()) as { tree?: Array<{ path?: string; sha?: string }> };
+			sha = treeJson.tree?.find((e) => e.path === "inventario.json")?.sha;
+		}
+
+		const putUrl = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.filePath}`;
+		const payload: Record<string, unknown> = {
+			message: `Actualizar inventario desde /admin (${total} piezas)`,
+			content: Buffer.from(jsonContent, "utf-8").toString("base64"),
+			branch: cfg.branch,
+		};
+		if (sha) payload.sha = sha;
+
+		const putRes = await fetch(putUrl, {
+			method: "PUT",
+			headers: { ...headers, "Content-Type": "application/json" },
+			body: JSON.stringify(payload),
+			signal: AbortSignal.timeout(20000),
+		});
+
+		if (!putRes.ok) {
+			const detail = await putRes.text().catch(() => "");
+			return { synced: false, error: `GitHub respondió ${putRes.status}${detail ? `: ${detail.slice(0, 120)}` : ""}` };
+		}
+		return { synced: true };
+	} catch (err) {
+		return { synced: false, error: err instanceof Error ? err.message : "Error de red al sincronizar con GitHub" };
+	}
+}
+
+async function hydrateInventoryFromGitHubOnce(): Promise<void> {
+	if (process.env.NODE_ENV === "test" || process.env.VITEST) return;
+	const cfg = resolveGitHubConfig();
+	if (!cfg) return;
+
+	try {
+		const url = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.filePath}?ref=${encodeURIComponent(cfg.branch)}`;
+		const res = await fetch(url, {
+			headers: {
+				Authorization: `Bearer ${cfg.token}`,
+				Accept: "application/vnd.github.raw+json",
+				"User-Agent": "PuntaCanadaMotors-Admin",
+				"X-GitHub-Api-Version": "2022-11-28",
+			},
+			signal: AbortSignal.timeout(12000),
+		});
+		if (!res.ok) return;
+		const remoteText = await res.text();
+		const remote = JSON.parse(remoteText) as { updatedAt?: string; items?: unknown[] };
+		if (!Array.isArray(remote.items) || remote.items.length === 0) return;
+
+		const dataDir = resolveDataDir();
+		const target = join(dataDir, "inventario.json");
+		let localUpdatedAt = "";
+		if (existsSync(target)) {
+			try {
+				const local = JSON.parse(await readFile(target, "utf-8")) as { updatedAt?: string };
+				localUpdatedAt = String(local.updatedAt ?? "");
+			} catch {
+				// ignore
+			}
+		}
+		const remoteUpdatedAt = String(remote.updatedAt ?? "");
+		if (!localUpdatedAt || (remoteUpdatedAt && remoteUpdatedAt > localUpdatedAt)) {
+			await mkdir(dataDir, { recursive: true });
+			const tmp = `${target}.gh.tmp`;
+			await writeFile(tmp, remoteText, "utf-8");
+			await rename(tmp, target);
+		}
+	} catch {
+		// No interrumpir el arranque si GitHub no responde
+	}
+}
+
 export function registerPcmNodeRoutes(app: Express): void {
+	void hydrateInventoryFromGitHubOnce();
 	// Encabezados de seguridad y bloqueo de archivos internos (config.php, .jsonl, .md, respaldos)
 	app.use((req, res, next) => {
 		res.setHeader("X-Content-Type-Options", "nosniff");
@@ -358,10 +464,27 @@ export function registerPcmNodeRoutes(app: Express): void {
 				}
 			}
 
+			const serialized = JSON.stringify(finalManifest);
 			const tmp = `${target}.tmp`;
-			await writeFile(tmp, JSON.stringify(finalManifest), "utf-8");
+			await writeFile(tmp, serialized, "utf-8");
 			await rename(tmp, target);
-			res.json({ ok: true, total: clean.length, updatedAt: finalManifest.updatedAt });
+
+			// Si también existe public/data en el workspace actual (ej. editor de Airo), mantenerlo sincronizado
+			const publicTarget = join(process.cwd(), "public", "data", "inventario.json");
+			if (publicTarget !== target && existsSync(dirname(publicTarget))) {
+				await writeFile(`${publicTarget}.tmp`, serialized, "utf-8")
+					.then(() => rename(`${publicTarget}.tmp`, publicTarget))
+					.catch(() => {});
+			}
+
+			const gh = await syncInventoryToGitHub(serialized, clean.length);
+			res.json({
+				ok: true,
+				total: clean.length,
+				updatedAt: finalManifest.updatedAt,
+				syncedToGitHub: gh.synced,
+				...(gh.error ? { syncNote: gh.error } : {}),
+			});
 		} catch {
 			res.status(500).json({ ok: false, error: "No se pudo guardar inventario.json en el servidor." });
 		}

@@ -84,23 +84,32 @@ const TYPES: Record<string, TypeDef> = {
   '320': { cat: 'electronica-arranque', tipo: 'Módulo ABS', fem: false, sided: false },
   '330': { cat: 'tren-motriz', tipo: 'Bomba de Freno / Booster', fem: true, sided: false },
   '400': { cat: 'tren-motriz', tipo: 'Cremallera de Dirección', fem: true, sided: false },
+  '401': { cat: 'tren-motriz', tipo: 'Columna de Dirección Completa', fem: true, sided: false },
   '405': { cat: 'tren-motriz', tipo: 'Bomba de Dirección', fem: true, sided: false },
   '410': { cat: 'tren-motriz', tipo: 'Columna de Dirección', fem: true, sided: false },
+  '416': { cat: 'tren-motriz', tipo: 'Mangueta / Pivote de Suspensión Delantera', fem: true, sided: true },
+  '417': { cat: 'tren-motriz', tipo: 'Brazo Superior de Suspensión Delantera', fem: false, sided: true },
   '420': { cat: 'tren-motriz', tipo: 'Brazo de Control / Catre', fem: false, sided: true },
   '430': { cat: 'tren-motriz', tipo: 'Amortiguador / Strut de Suspensión', fem: false, sided: true },
+  '432': { cat: 'tren-motriz', tipo: 'Amortiguador / Strut de Suspensión', fem: false, sided: true },
   '435': { cat: 'tren-motriz', tipo: 'Suspensión Trasera Completa', fem: true, sided: false },
   '441': { cat: 'tren-motriz', tipo: 'Muelles Traseros (Ballestas)', fem: true, sided: false },
+  '444': { cat: 'tren-motriz', tipo: 'Mangueta / Portamaza Trasera', fem: true, sided: true },
 
   // Electrónica, encendido, arranque y audio (450-599, 870)
   '450': { cat: 'electronica-arranque', tipo: 'Alternador', fem: false, sided: false },
   '455': { cat: 'electronica-arranque', tipo: 'Motor de Arranque', fem: false, sided: false },
   '460': { cat: 'electronica-arranque', tipo: 'Distribuidor de Encendido', fem: false, sided: false },
   '475': { cat: 'electronica-arranque', tipo: 'Bobina de Encendido', fem: true, sided: false },
+  '480': { cat: 'electronica-arranque', tipo: 'Interruptor Eléctrico de Columna de Dirección', fem: false, sided: false },
   '500': { cat: 'electronica-arranque', tipo: 'Motor de Limpiaparabrisas', fem: false, sided: false },
   '550': { cat: 'electronica-arranque', tipo: 'Computadora ECM', fem: true, sided: false },
   '552': { cat: 'electronica-arranque', tipo: 'Piezas de Inyección Electrónica', fem: true, sided: false },
+  '557': { cat: 'componentes-motor', tipo: 'Cuerpo de Aceleración / Inyector Principal', fem: false, sided: false },
   '560': { cat: 'electronica-arranque', tipo: 'Tablero / Clúster de Instrumentos', fem: false, sided: false },
+  '869': { cat: 'electronica-arranque', tipo: 'Pantalla GPS / Infoentretenimiento', fem: true, sided: false },
   '870': { cat: 'electronica-arranque', tipo: 'Radio / Equipo de Audio y Video', fem: false, sided: false },
+  '871': { cat: 'electronica-arranque', tipo: 'Altavoz / Bocina de Audio', fem: false, sided: false },
 
   // Carrocería e iluminación (600-999)
   '600': { cat: 'carroceria-iluminacion', tipo: 'Parachoques Delantero (Bumper)', fem: false, sided: false },
@@ -113,28 +122,36 @@ const TYPES: Record<string, TypeDef> = {
   '700': { cat: 'carroceria-iluminacion', tipo: 'Puerta Delantera', fem: true, sided: true },
   '705': { cat: 'carroceria-iluminacion', tipo: 'Elevavidrios de Puerta Delantera', fem: false, sided: true },
   '715': { cat: 'carroceria-iluminacion', tipo: 'Espejo Retrovisor Lateral', fem: false, sided: true },
+  '720': { cat: 'carroceria-iluminacion', tipo: 'Espejo Retrovisor Exterior', fem: false, sided: true },
   '730': { cat: 'carroceria-iluminacion', tipo: 'Puerta Trasera', fem: true, sided: true },
   '735': { cat: 'carroceria-iluminacion', tipo: 'Elevavidrios de Puerta Trasera', fem: false, sided: true },
+  '760': { cat: 'carroceria-iluminacion', tipo: 'Puerta Trasera / Compuerta', fem: true, sided: true },
   '900': { cat: 'carroceria-iluminacion', tipo: 'Parachoques Trasero (Bumper)', fem: false, sided: false },
   '905': { cat: 'carroceria-iluminacion', tipo: 'Techo / Capota', fem: false, sided: false },
   '930': { cat: 'carroceria-iluminacion', tipo: 'Luz Trasera (Mica)', fem: true, sided: true },
   '940': { cat: 'carroceria-iluminacion', tipo: 'Compuerta / Baúl Trasero', fem: true, sided: false },
+  '9401': { cat: 'tren-motriz', tipo: 'Junta de Columna de Dirección', fem: true, sided: false },
 };
 
 function fallbackTypeDef(catCode: string, catName: string): TypeDef {
   const num = parseInt(catCode, 10) || 0;
+  const cleanName = catName.replace(/[\$*]+/g, '').trim();
+  const lower = cleanName.toLowerCase();
   let cat: CategoryId = 'componentes-motor';
   if (num === 100) cat = 'motores';
   else if (num >= 200 && num < 240) cat = 'transmisiones';
   else if (num >= 240 && num < 450) cat = 'tren-motriz';
   else if ((num >= 450 && num < 600) || (num >= 850 && num < 900)) cat = 'electronica-arranque';
-  else if (num >= 600) cat = 'carroceria-iluminacion';
+  else if (/direction|suspension|frein|essieu|differentiel|cremaillere|colonne/.test(lower)) cat = 'tren-motriz';
+  else if (/electri|module|interrupt|capteur|senseur|demarr|alternat|bobine/.test(lower)) cat = 'electronica-arranque';
+  else if (/transmission|transfert/.test(lower)) cat = 'transmisiones';
+  else if (num >= 600 && num < 1000) cat = 'carroceria-iluminacion';
 
-  const translated = catName
-    .toLowerCase()
+  const translated = lower
     .replace(/\bmoteur\b/g, 'motor')
     .replace(/\btransmission\b/g, 'transmisión')
     .replace(/\bboitier de transfert\b/g, 'caja de transferencia')
+    .replace(/\bcolonne de direction\b/g, 'columna de dirección')
     .replace(/\bsuspension\b/g, 'suspensión')
     .replace(/\bdirection\b/g, 'dirección')
     .replace(/\bfrein\b/g, 'freno')
@@ -193,7 +210,7 @@ function titleCase(s: string): string {
     .join(' ');
 }
 
-const MARKERS = /\((?:FORD|DODGE|GMC|MAZDA|KIA|CHRYSLER|MITS\.|TOUS|JEEP)\)/g;
+const MARKERS = /\((?:FORD|DODGE|GMC|CHEV\.?|MAZDA|KIA|CHRYSLER|MITS\.|TOUS|JEEP)\)/g;
 
 function stripColor(v: string): string {
   return v.replace(MARKERS, ' ').replace(/\s*\([^)]*\)\s*$/g, '').replace(/\s+/g, ' ').trim();
@@ -221,6 +238,9 @@ export function normalizeVehicle(raw: RawProgipacRecord): { marca: string; model
     else if (make === 'GMC' && /^\d{4}(HD)?$/.test(first)) rest = ['Sierra', first];
     else if (make === 'GMC' && first === 'SIERRA') rest = ['Sierra', /^\d/.test(second) ? second : ''].filter(Boolean);
     else if (make === 'GMC' && rest[0] === 'VAN') rest = [first || 'Van'];
+    else if (make === 'CHEVROLET' && first === 'SILVERADO') rest = ['Silverado', /^\d/.test(second) ? second : ''].filter(Boolean);
+    else if (make === 'CHEVROLET' && /^\d{4}(HD)?$/.test(first)) rest = [rest[0] === 'VAN' ? 'Express' : 'Silverado', first];
+    else if (make === 'CHEVROLET' && rest[0] === 'VAN') rest = [first || 'Van'];
     else if (make === 'FORD' && rest[0] === 'PICKUP') rest = [first && /^F\d/.test(first) ? first : 'F-Series'];
     else if (make === 'MAZDA' && /^B-?\d+/.test(first)) rest = [first.replace('-', '')];
     else if (rest[0] === 'PICKUP') rest = ['Pickup'];
@@ -231,6 +251,7 @@ export function normalizeVehicle(raw: RawProgipacRecord): { marca: string; model
 
   let modelo = rest.join(' ').trim();
   if (make === 'BMW') modelo = modelo.replace(/^BMW\s+/, '').replace(/^(\d) SERIES$/, 'Serie $1');
+  if (make === 'VOLVO') modelo = modelo.replace(/^(\d{2}) SERIES$/, 'Serie $1');
   if (make === 'MERCEDES') modelo = modelo.replace(/^([A-Z]+)-CLASS$/, 'Clase $1');
   if (make === 'MINI' && modelo === 'MINI COOPER') modelo = 'Cooper';
   if (make === 'SCION') modelo = modelo.replace(/^SCION\s+/, '');

@@ -372,7 +372,7 @@ export default function AdminPage() {
         const { records } = parseProgipacText(text);
         if (records.length === 0) {
           throw new Error(
-            'No se encontraron piezas en este PDF. Verifique que sea una factura Progipac con texto seleccionable.'
+            'No se detectó texto seleccionable de piezas en este PDF (puede ser una factura escaneada como imagen). Si tiene pocas piezas manuales, súbalas en un archivo CSV/Excel.'
           );
         }
         parsed = buildItems(records, name).items;

@@ -52,10 +52,11 @@ async function inflate(bytes: Uint8Array): Promise<string | null> {
 async function inflateOnce(bytes: Uint8Array): Promise<string | null> {
   try {
     const ds = new DecompressionStream('deflate');
+    const readPromise = new Response(ds.readable).arrayBuffer();
     const writer = ds.writable.getWriter();
     writer.write(bytes as unknown as BufferSource).catch(() => {});
     writer.close().catch(() => {});
-    const buf = await new Response(ds.readable).arrayBuffer();
+    const buf = await readPromise;
     const u8 = new Uint8Array(buf);
     let out = '';
     const CH = 0x8000;
@@ -63,6 +64,73 @@ async function inflateOnce(bytes: Uint8Array): Promise<string | null> {
     return out;
   } catch {
     return null;
+  }
+}
+
+/**
+ * Extrae bloques de texto BT..ET de un stream PDF respetando cadenas (...) y <hex>.
+ * Evita que palabras como "CHEVROLET", "JETTA", "COMPLET" o " ET " cierren el bloque antes de tiempo.
+ */
+function extractBtBlocks(txt: string, out: string[]): void {
+  const n = txt.length;
+  let i = 0;
+  let inBT = false;
+  let buf = '';
+
+  const isDelim = (c: string) =>
+    c === '' || c === ' ' || c === '\t' || c === '\r' || c === '\n' || c === '\f' ||
+    c === '(' || c === ')' || c === '<' || c === '>' || c === '[' || c === ']' || c === '/' || c === '%';
+
+  while (i < n) {
+    const ch = txt[i];
+    if (ch === '%') {
+      // Comentario PDF hasta fin de línea
+      while (i < n && txt[i] !== '\n' && txt[i] !== '\r') i++;
+      continue;
+    }
+    if (ch === '(') {
+      let depth = 1;
+      const start = ++i;
+      while (i < n && depth > 0) {
+        const c = txt[i];
+        if (c === '\\') { i += 2; continue; }
+        if (c === '(') depth++;
+        else if (c === ')') depth--;
+        if (depth > 0) i++;
+      }
+      if (inBT) buf += unescapePdf(txt.slice(start, i));
+      if (i < n && txt[i] === ')') i++;
+      continue;
+    }
+    if (ch === '<') {
+      if (txt[i + 1] === '<') { i += 2; continue; } // diccionario PDF <<...>>
+      const start = ++i;
+      while (i < n && txt[i] !== '>') i++;
+      const hex = txt.slice(start, i).replace(/\s+/g, '');
+      if (inBT && /^[0-9a-fA-F]+$/.test(hex)) buf += hexToBytes(hex);
+      if (i < n && txt[i] === '>') i++;
+      continue;
+    }
+    if ((ch === 'B' || ch === 'E') && txt[i + 1] === 'T') {
+      const prev = i > 0 ? txt[i - 1] : '';
+      const next = i + 2 < n ? txt[i + 2] : '';
+      if (isDelim(prev) && isDelim(next)) {
+        if (ch === 'B') {
+          inBT = true;
+          buf = '';
+        } else if (inBT) {
+          inBT = false;
+          if (buf.includes('[PRG-') || /\[\d{4,7}\]/.test(buf)) out.push(latin1ToText(buf));
+          buf = '';
+        }
+        i += 2;
+        continue;
+      }
+    }
+    i++;
+  }
+  if (inBT && (buf.includes('[PRG-') || /\[\d{4,7}\]/.test(buf))) {
+    out.push(latin1ToText(buf));
   }
 }
 
@@ -94,23 +162,16 @@ export async function extractProgipacTextFromPdf(
   for (let i = 0; i < ranges.length; i++) {
     const [s, e] = ranges[i];
     if (onProgress && i % 100 === 0) onProgress(i, ranges.length);
-    if (e - s < 20 || e - s > 400000) continue;
+    if (e - s < 20 || e - s > 10_000_000) continue;
     const txt = await inflate(pdf.subarray(s, e));
     if (!txt || !txt.includes('BT') || !/T[jJ]/.test(txt)) continue;
-    const bt = /BT([\s\S]*?)ET/g;
-    let b: RegExpExecArray | null;
-    while ((b = bt.exec(txt)) !== null) {
-      let t = '';
-      const strs = b[1].matchAll(/<([0-9a-fA-F]+)>|\(((?:\\.|[^\\)])*)\)/g);
-      for (const p of strs) t += p[1] !== undefined ? hexToBytes(p[1]) : unescapePdf(p[2]);
-      if (t.includes('[PRG-') || /\[\d{4,7}\]/.test(t)) parts.push(latin1ToText(t));
-    }
+    extractBtBlocks(txt, parts);
   }
   onProgress?.(ranges.length, ranges.length);
   return parts.join('');
 }
 
-const HEADER_RE = /(\d)\.\d\d(\d{3}-\d{2,6}[A-Z]{0,3}?)\s*(Droit|Gauche)?\s*#(\d+)\s+/g;
+const HEADER_RE = /(\d)\.\d\d(\d{3,4}-(?:\d{2,6}[A-Z]{0,3}?|SPEC\d*))\s*(Droit|Gauche)?\s*#(\d+)\s+/g;
 
 /** Convierte el texto concatenado de la factura en registros crudos (sin precios ni datos de proveedor). */
 export function parseProgipacText(text: string): { records: RawProgipacRecord[]; skipped: number } {
@@ -121,6 +182,7 @@ export function parseProgipacText(text: string): { records: RawProgipacRecord[];
     heads.push({ idx: m.index, end: m.index + m[0].length, qty: parseInt(m[1], 10), hollander: m[2], side: m[3] ?? '', id: m[4] });
   }
   const records: RawProgipacRecord[] = [];
+  const seenIdx = new Map<string, number>();
   let skipped = 0;
   for (let i = 0; i < heads.length; i++) {
     const h = heads[i];
@@ -136,17 +198,18 @@ export function parseProgipacText(text: string): { records: RawProgipacRecord[];
     if (prgPos < 0) { skipped++; continue; }
     const pre = chunk.slice(0, prgPos);
     // El nombre de categoría es lo que sigue al último hueco de 2+ espacios (tras el stock del donante)
-    const catName = pre.split(/\s{2,}/).pop()!.trim();
+    const rawCatName = pre.split(/\s{2,}/).pop()!.trim();
     const after = chunk.slice(prgPos + tagLen);
-    const cm = after.match(/^(\d{3}) - /);
-    if (!cm || !catName) { skipped++; continue; }
+    const cm = after.match(/^(\d{3,4}) - /);
+    if (!cm || !rawCatName) { skipped++; continue; }
     let body = after.slice(cm[0].length);
-    if (body.startsWith(catName)) body = body.slice(catName.length);
+    if (body.startsWith(rawCatName)) body = body.slice(rawCatName.length);
+    const catName = rawCatName.replace(/\$+/g, '').trim();
     const dem = body.match(/Demande:\s*(.*)$/s);
     let demande = '';
     if (dem) {
       // Texto hasta el inicio del siguiente renglón (cantidad + ---/OLD CORE/código), quitando el código de bodega final
-      const cut = dem[1].search(/\d\.\d\d(?:---|OLD CORE|\d{2,3}-\d)/);
+      const cut = dem[1].search(/\d\.\d\d(?:---|OLD CORE|\d{2,4}-)/);
       const upper = (cut >= 0 ? dem[1].slice(0, cut) : dem[1]).match(/^[A-Z0-9().\/ \-]*/)![0];
       const raw = upper.trim().split(/\s+/);
       raw.pop();
@@ -164,11 +227,11 @@ export function parseProgipacText(text: string): { records: RawProgipacRecord[];
     }
     // Cortar todo lo que no sea el vehículo: stock/VIN del donante, siguiente renglón, notas de core
     vehPart = vehPart
-      .split(/\d{2}-\d{4}-\d{2}|\d\.\d\d(?:---|OLD CORE|\d{2,3}-)|OLD CORE|Demande/)[0]
+      .split(/\d{2}-\d{4}-\d{2}|\d\.\d\d(?:---|OLD CORE|\d{2,4}-)|OLD CORE|Demande/)[0]
       .replace(/[A-Z]\d{4}\s*$/, '')
       .trim();
     const ym = vehPart.match(/^(\d{4})\s+(.*)$/s);
-    records.push({
+    const rec: RawProgipacRecord = {
       qty: h.qty || 1,
       hollander: h.hollander,
       side: h.side as RawProgipacRecord['side'],
@@ -180,7 +243,18 @@ export function parseProgipacText(text: string): { records: RawProgipacRecord[];
       year: ym ? parseInt(ym[1], 10) : null,
       vehicle: ym ? ym[2].replace(/\s+/g, ' ').trim() : '',
       demande,
-    });
+    };
+    const existing = seenIdx.get(h.id);
+    if (existing !== undefined) {
+      // Si el PDF consolidado repite la misma pieza en otra capa/página, conservar la versión más completa sin duplicar.
+      const prev = records[existing];
+      if ((!prev.year && rec.year) || (!prev.vehicle && rec.vehicle)) {
+        records[existing] = rec;
+      }
+      continue;
+    }
+    seenIdx.set(h.id, records.length);
+    records.push(rec);
   }
   return { records, skipped };
 }

@@ -42,9 +42,9 @@ const CATEGORY_ICON: Record<CategoryId, typeof Cog> = {
 };
 
 const selectCls =
-  'w-full px-3 py-2.5 text-sm bg-secondary border border-border rounded text-foreground focus:outline-none focus:border-primary';
+  'w-full px-2.5 py-2 text-xs sm:text-sm bg-secondary border border-border rounded text-foreground focus:outline-none focus:border-primary';
 const labelCls =
-  'block font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-1.5';
+  'block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1';
 
 const SIDE_OPTIONS = [
   { id: 'derecho', label: 'Derecho (Pasajero)' },
@@ -653,10 +653,10 @@ export default function CatalogoPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <aside
                 aria-label="Filtros del catálogo"
-                className={`lg:col-span-3 space-y-5 lg:sticky lg:top-[146px] ${mobileFiltersOpen ? 'block' : 'hidden lg:block'}`}
+                className={`lg:col-span-3 space-y-4 lg:sticky lg:top-[142px] lg:max-h-[calc(100vh-154px)] lg:overflow-y-auto lg:pr-1 ${mobileFiltersOpen ? 'block' : 'hidden lg:block'}`}
               >
-                <div className="bg-white rounded-md border border-border p-5 space-y-5">
-                  <div className="flex items-center justify-between border-b border-border pb-3">
+                <div className="bg-white rounded-md border border-border p-4 space-y-3">
+                  <div className="flex items-center justify-between border-b border-border pb-2.5">
                     <span className="inline-flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider text-foreground">
                       <SlidersHorizontal size={15} className="text-accent" aria-hidden="true" />
                       Filtrar Piezas
@@ -684,34 +684,36 @@ export default function CatalogoPage() {
                     </select>
                   </div>
 
-                  <div>
-                    <label htmlFor="f-modelo" className={labelCls}>Modelo</label>
-                    <select
-                      id="f-modelo"
-                      value={modelo}
-                      onChange={(e) => update({ marca: marca === 'all' ? null : marca, modelo: e.target.value, anio: null })}
-                      className={selectCls}
-                    >
-                      <option value="all">Todos los modelos</option>
-                      {modelos.map((m) => (
-                        <option key={m} value={m}>{m}</option>
-                      ))}
-                    </select>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label htmlFor="f-modelo" className={labelCls}>Modelo</label>
+                      <select
+                        id="f-modelo"
+                        value={modelo}
+                        onChange={(e) => update({ marca: marca === 'all' ? null : marca, modelo: e.target.value, anio: null })}
+                        className={selectCls}
+                      >
+                        <option value="all">Todos</option>
+                        {modelos.map((m) => (
+                          <option key={m} value={m}>{m}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="f-anio" className={labelCls}>Año</label>
+                      <select id="f-anio" value={anio} onChange={(e) => update({ anio: e.target.value })} className={selectCls}>
+                        <option value="all">Todos</option>
+                        {anios.map((y) => (
+                          <option key={y} value={y}>{y}</option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="f-anio" className={labelCls}>Año</label>
-                    <select id="f-anio" value={anio} onChange={(e) => update({ anio: e.target.value })} className={selectCls}>
-                      <option value="all">Todos los años</option>
-                      {anios.map((y) => (
-                        <option key={y} value={y}>{y}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="pt-3 border-t border-border space-y-4">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
-                      Especificación de la pieza
+                  <div className="pt-2.5 border-t border-border space-y-2.5">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+                      Pieza específica
                     </p>
 
                     <div>
@@ -729,91 +731,97 @@ export default function CatalogoPage() {
                       </select>
                     </div>
 
-                    {sideCounts.size > 0 && (
-                      <div>
-                        <label htmlFor="f-lado" className={labelCls}>Lado / Posición</label>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {sideCounts.size > 0 && (
+                        <div>
+                          <label htmlFor="f-lado" className={labelCls}>Posición</label>
+                          <select
+                            id="f-lado"
+                            value={lado}
+                            onChange={(e) => update({ lado: e.target.value })}
+                            className={selectCls}
+                          >
+                            <option value="all">Todas</option>
+                            {SIDE_OPTIONS.filter((s) => (sideCounts.get(s.id) ?? 0) > 0).map((s) => (
+                              <option key={s.id} value={s.id}>
+                                {s.label} ({sideCounts.get(s.id)})
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      )}
+
+                      <div className={sideCounts.size > 0 ? '' : 'col-span-2'}>
+                        <label htmlFor="f-grado" className={labelCls}>Grado</label>
                         <select
-                          id="f-lado"
-                          value={lado}
-                          onChange={(e) => update({ lado: e.target.value })}
+                          id="f-grado"
+                          value={grado}
+                          onChange={(e) => update({ grado: e.target.value })}
                           className={selectCls}
                         >
-                          <option value="all">Cualquier posición</option>
-                          {SIDE_OPTIONS.filter((s) => (sideCounts.get(s.id) ?? 0) > 0).map((s) => (
-                            <option key={s.id} value={s.id}>
-                              {s.label} ({sideCounts.get(s.id)})
-                            </option>
-                          ))}
+                          <option value="all">Todos</option>
+                          <option value="A">Grado A</option>
+                          <option value="B">Grado B</option>
+                          <option value="C">Grado C</option>
                         </select>
                       </div>
-                    )}
-
-                    {motorOptions.length > 0 && (
-                      <div>
-                        <label htmlFor="f-motor" className={labelCls}>Cilindraje / Motor</label>
-                        <select
-                          id="f-motor"
-                          value={motor}
-                          onChange={(e) => update({ motor: e.target.value })}
-                          className={selectCls}
-                        >
-                          <option value="all">Todos los cilindrajes</option>
-                          {motorOptions.map(([d, n]) => (
-                            <option key={d} value={d}>{d} ({n})</option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
-
-                    {transmisionOptions.length > 0 && (
-                      <div>
-                        <label htmlFor="f-transmision" className={labelCls}>Transmisión / Tracción</label>
-                        <select
-                          id="f-transmision"
-                          value={transmision}
-                          onChange={(e) => update({ transmision: e.target.value })}
-                          className={selectCls}
-                        >
-                          <option value="all">Todas</option>
-                          {transmisionOptions.map(([dt, n]) => (
-                            <option key={dt} value={dt}>{dt} ({n})</option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
-
-                    <div>
-                      <label htmlFor="f-grado" className={labelCls}>Grado / Condición</label>
-                      <select
-                        id="f-grado"
-                        value={grado}
-                        onChange={(e) => update({ grado: e.target.value })}
-                        className={selectCls}
-                      >
-                        <option value="all">Todos los grados</option>
-                        <option value="A">Grado A (Excelente)</option>
-                        <option value="B">Grado B (Bueno)</option>
-                        <option value="C">Grado C (Funcional)</option>
-                      </select>
                     </div>
+
+                    {(motorOptions.length > 0 || transmisionOptions.length > 0) && (
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {motorOptions.length > 0 && (
+                          <div className={transmisionOptions.length > 0 ? '' : 'col-span-2'}>
+                            <label htmlFor="f-motor" className={labelCls}>Motor</label>
+                            <select
+                              id="f-motor"
+                              value={motor}
+                              onChange={(e) => update({ motor: e.target.value })}
+                              className={selectCls}
+                            >
+                              <option value="all">Todos</option>
+                              {motorOptions.map(([d, n]) => (
+                                <option key={d} value={d}>{d} ({n})</option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
+
+                        {transmisionOptions.length > 0 && (
+                          <div className={motorOptions.length > 0 ? '' : 'col-span-2'}>
+                            <label htmlFor="f-transmision" className={labelCls}>Transmisión</label>
+                            <select
+                              id="f-transmision"
+                              value={transmision}
+                              onChange={(e) => update({ transmision: e.target.value })}
+                              className={selectCls}
+                            >
+                              <option value="all">Todas</option>
+                              {transmisionOptions.map(([dt, n]) => (
+                                <option key={dt} value={dt}>{dt} ({n})</option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
 
-                  <label className="flex items-center justify-between gap-2.5 text-sm text-foreground cursor-pointer pt-1">
-                    <span className="inline-flex items-center gap-2.5">
+                  <label className="flex items-center justify-between gap-2 text-xs sm:text-sm text-foreground cursor-pointer pt-1">
+                    <span className="inline-flex items-center gap-2">
                       <input
                         type="checkbox"
                         checked={soloDisp}
                         onChange={(e) => update({ todas: e.target.checked ? null : '1' })}
                         className="w-4 h-4 accent-[hsl(var(--accent))]"
                       />
-                      <span>Mostrar solo disponibles</span>
+                      <span>Solo disponibles</span>
                     </span>
                     {soldCount > 0 && (
                       <span className="font-mono text-[11px] text-muted-foreground">({soldCount} vend.)</span>
                     )}
                   </label>
 
-                  <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+                  <div className="pt-2.5 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
                     <span>Resultados</span>
                     <span className="font-mono font-semibold text-foreground">{results.length.toLocaleString('es-DO')}</span>
                   </div>

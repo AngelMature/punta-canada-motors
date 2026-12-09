@@ -44,7 +44,7 @@ const CATEGORY_ICON: Record<CategoryId, typeof Cog> = {
 const selectCls =
   'w-full px-2.5 py-2 text-xs sm:text-sm bg-secondary border border-border rounded text-foreground focus:outline-none focus:border-primary';
 const labelCls =
-  'block font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1';
+  'block text-xs font-medium text-muted-foreground mb-1';
 
 const SIDE_OPTIONS = [
   { id: 'derecho', label: 'Derecho (Pasajero)' },
@@ -128,15 +128,15 @@ function PartCard({ item }: { item: InventoryItem }) {
                 e.currentTarget.src = DEFAULT_PART_IMAGE;
               }
             }}
-            className={`w-full h-full object-cover transition-transform duration-300 ${
-              sold ? 'grayscale opacity-65' : 'group-hover:scale-[1.02]'
+            className={`w-full h-full object-cover ${
+              sold ? 'grayscale opacity-65' : ''
             }`}
           />
           <span className="absolute top-2.5 left-2.5 font-mono text-[10px] uppercase tracking-wider bg-[#070F1E]/85 text-slate-200 border border-white/15 px-2 py-0.5 rounded">
             {item.id}
           </span>
           {sold && (
-            <span className="absolute top-2.5 right-2.5 font-mono text-[10px] font-bold uppercase tracking-widest bg-red-900/95 text-white px-2.5 py-1 rounded shadow-sm">
+            <span className="absolute top-2.5 right-2.5 text-[11px] font-semibold bg-red-900/95 text-white px-2.5 py-0.5 rounded">
               Vendido
             </span>
           )}
@@ -144,11 +144,11 @@ function PartCard({ item }: { item: InventoryItem }) {
 
         <div className="p-5 pb-0">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground bg-secondary px-2.5 py-1 rounded border border-border">
+            <span className="text-xs font-medium text-muted-foreground bg-secondary px-2.5 py-1 rounded border border-border">
               {item.tipo}
             </span>
             <span
-              className={`font-mono text-[10px] uppercase tracking-wider font-semibold px-2 py-1 rounded ${
+              className={`text-xs font-semibold px-2 py-0.5 rounded ${
                 sold
                   ? 'bg-red-50 text-red-900 border border-red-200'
                   : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
@@ -177,17 +177,17 @@ function PartCard({ item }: { item: InventoryItem }) {
 
           <dl className="grid grid-cols-3 gap-2 py-3 mt-4 border-y border-border text-xs mb-5">
             <div>
-              <dt className="font-mono text-[10px] uppercase text-muted-foreground">Referencia</dt>
+              <dt className="text-[11px] text-muted-foreground">Referencia</dt>
               <dd className="font-mono font-semibold text-foreground mt-0.5 break-all">{item.id}</dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase text-muted-foreground">Condición</dt>
+              <dt className="text-[11px] text-muted-foreground">Condición</dt>
               <dd className="font-semibold text-foreground mt-0.5">
                 Usado{item.grado ? ` · Grado ${item.grado}` : ''}
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase text-muted-foreground">Origen</dt>
+              <dt className="text-[11px] text-muted-foreground">Origen</dt>
               <dd className="font-semibold text-foreground mt-0.5">Canadá</dd>
             </div>
           </dl>
@@ -556,27 +556,27 @@ export default function CatalogoPage() {
 
       <main className="pt-[82px] sm:pt-[90px] lg:pt-[130px] bg-secondary min-h-screen">
         {/* Cabecera + buscador */}
-        <section className="bg-petroleum bg-tech-grid text-white border-b border-white/10">
+        <section className="bg-petroleum text-white border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-7">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-2.5">
-                  Inventario · Canadá → RD
+                <p className="text-sm font-medium text-accent mb-2">
+                  Inventario importado de Canadá
                 </p>
-                <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
-                  Catálogo de piezas importadas
+                <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white mb-3">
+                  Catálogo de piezas
                 </h1>
-                <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                <p className="text-slate-300 text-base max-w-2xl leading-relaxed">
                   {status === 'ready'
-                    ? `${availableCompleteCount.toLocaleString('es-DO')} piezas catalogadas disponibles${containerName ? ` · ${containerName}` : ''}${updated ? ` · actualizado ${updated}` : ''}.`
-                    : 'Consulte el inventario actual de la importación desde Canadá.'}{' '}
-                  Pregunte por WhatsApp con la referencia de la pieza.
+                    ? `${availableCompleteCount.toLocaleString('es-DO')} piezas disponibles${containerName ? ` · ${containerName}` : ''}${updated ? ` · actualizado ${updated}` : ''}.`
+                    : 'Consulta el inventario actual traído desde Canadá.'}{' '}
+                  Escríbenos por WhatsApp con el código de la pieza.
                 </p>
               </div>
 
               <div className="lg:col-span-5">
-                <label htmlFor="catalog-search" className="block font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2">
-                  Buscar por marca, modelo, año, pieza o referencia PRG
+                <label htmlFor="catalog-search" className="block text-xs font-medium text-slate-300 mb-2">
+                  Buscar por marca, modelo, año, pieza o código PRG
                 </label>
                 <div className="relative">
                   <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" aria-hidden="true" />
@@ -712,7 +712,7 @@ export default function CatalogoPage() {
                   </div>
 
                   <div className="pt-2.5 border-t border-border space-y-2.5">
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+                    <p className="text-xs font-semibold text-accent">
                       Pieza específica
                     </p>
 
@@ -828,16 +828,16 @@ export default function CatalogoPage() {
                 </div>
 
                 <div className="bg-[#081224] text-white rounded-md p-5 border border-primary/30">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-2">Pedido Especial</p>
-                  <h2 className="font-heading text-lg font-bold mb-2">¿No encuentra su pieza?</h2>
+                  <p className="text-xs font-medium text-accent mb-1.5">Por encargo</p>
+                  <h2 className="font-heading text-lg font-bold mb-2">¿No aparece tu pieza?</h2>
                   <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                    Este inventario corresponde a la importación actual. Localizamos piezas específicas en Canadá según su solicitud.
+                    Si no está en este inventario, te la buscamos directo en Canadá con los datos de tu carro.
                   </p>
                   <Link
                     to="/contacto"
-                    className="w-full inline-flex items-center justify-center gap-1.5 bg-accent hover:bg-accent/90 text-white text-xs font-semibold uppercase tracking-wider py-2.5 px-4 rounded transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-1.5 bg-accent hover:bg-accent/90 text-white text-xs font-semibold py-2.5 px-4 rounded transition-colors"
                   >
-                    <span>Solicitar Búsqueda</span>
+                    <span>Pedir búsqueda</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
@@ -911,10 +911,10 @@ export default function CatalogoPage() {
 
                 {status === 'ready' && tipoOptions.length > 1 && (
                   <div className="mb-5 bg-white rounded-md border border-border p-4">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2.5">
+                    <p className="text-xs font-medium text-muted-foreground mb-2.5">
                       {marca !== 'all'
                         ? `Piezas disponibles para ${[marca, modelo !== 'all' ? modelo : '', anio !== 'all' ? anio : ''].filter(Boolean).join(' ')}`
-                        : 'Acceso rápido por tipo de pieza'}
+                        : 'Ir directo por tipo de pieza'}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       <button

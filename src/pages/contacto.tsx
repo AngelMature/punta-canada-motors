@@ -260,17 +260,17 @@ export default function ContactoPage() {
 
       <main className="pt-[82px] sm:pt-[90px] lg:pt-[130px] bg-secondary min-h-screen">
         {/* Cabecera */}
-        <section className="bg-petroleum bg-tech-grid text-white border-b border-white/10">
+        <section className="bg-petroleum text-white border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-            <div className="max-w-3xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-2.5">
-                Solicitud de Cotización · Atención Personalizada
+            <div className="max-w-2xl">
+              <p className="text-sm font-medium text-accent mb-2">
+                Cotización directa
               </p>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">
-                Solicite su motor, transmisión o pieza
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-tight mb-3">
+                Pide tu motor, transmisión o pieza
               </h1>
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-                Indíquenos los datos de su vehículo para verificar disponibilidad y compatibilidad directamente con nuestros proveedores en Canadá.
+              <p className="text-slate-300 text-base leading-relaxed">
+                Déjanos los datos de tu carro y lo que necesitas. Revisamos si lo tenemos aquí o te lo buscamos directo en Canadá.
               </p>
             </div>
           </div>
@@ -284,14 +284,14 @@ export default function ContactoPage() {
               <div className="lg:col-span-5 space-y-5">
                 {/* Tarjeta Principal WhatsApp */}
                 <div className="bg-[#081224] text-white rounded-md p-6 sm:p-7 border border-primary/30">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent block mb-2">
-                    Canal Más Rápido
+                  <span className="text-xs font-medium text-accent block mb-1.5">
+                    Lo más rápido
                   </span>
-                  <h2 className="font-heading text-2xl font-bold text-white mb-2">
-                    Atención directa por WhatsApp
+                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-white mb-2">
+                    Escríbenos por WhatsApp
                   </h2>
                   <p className="text-sm text-slate-300 leading-relaxed mb-5">
-                    Envíenos marca, modelo, año o foto de la matrícula/VIN de su vehículo para agilizar la localización en Canadá.
+                    Mándanos marca, modelo, año o una foto de la matrícula o el chasis (VIN) para buscarte la pieza más rápido.
                   </p>
                   <a
                     href={buildWhatsAppUrl(
@@ -301,9 +301,9 @@ export default function ContactoPage() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-accent hover:bg-accent/90 text-white text-xs font-semibold uppercase tracking-wider py-3.5 px-5 rounded transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white text-sm font-semibold py-3 px-5 rounded transition-colors"
                   >
-                    <MessageCircle size={17} aria-hidden="true" />
+                    <MessageCircle size={16} aria-hidden="true" />
                     <span>WhatsApp Canadá: {WHATSAPP_SHORT}</span>
                   </a>
                 </div>
@@ -311,15 +311,15 @@ export default function ContactoPage() {
                 {/* Directorio de Contacto Real */}
                 <div className="bg-white rounded-md border border-border divide-y divide-border">
                   <div className="p-5 flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3.5">
-                      <Phone size={18} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
+                    <div className="flex items-start gap-3">
+                      <Phone size={17} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           Teléfono República Dominicana
                         </p>
                         <a
                           href={`tel:${RD_PHONE_TEL}`}
-                          className="font-mono text-base font-semibold text-foreground hover:text-accent transition-colors mt-0.5 inline-block"
+                          className="text-base font-semibold text-foreground hover:text-accent transition-colors mt-0.5 inline-block"
                         >
                           {RD_PHONE_DISPLAY}
                         </a>
@@ -327,18 +327,18 @@ export default function ContactoPage() {
                     </div>
                     <a
                       href={`tel:${RD_PHONE_TEL}`}
-                      className="text-xs font-semibold uppercase tracking-wider text-primary hover:text-accent inline-flex items-center gap-1 shrink-0"
+                      className="text-xs font-semibold text-primary hover:text-accent inline-flex items-center gap-1 shrink-0"
                     >
                       Llamar
                       <ArrowUpRight size={13} aria-hidden="true" />
                     </a>
                   </div>
 
-                  <div className="p-5 flex items-start gap-3.5">
-                    <Mail size={18} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
+                  <div className="p-5 flex items-start gap-3">
+                    <Mail size={17} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Correo Electrónico Corporativo
+                      <p className="text-xs text-muted-foreground">
+                        Correo electrónico
                       </p>
                       <a
                         href={`mailto:${COMPANY_EMAIL}`}
@@ -349,10 +349,10 @@ export default function ContactoPage() {
                     </div>
                   </div>
 
-                  <div className="p-5 flex items-start gap-3.5">
-                    <MapPin size={18} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
+                  <div className="p-5 flex items-start gap-3">
+                    <MapPin size={17} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         Base en República Dominicana
                       </p>
                       <p className="text-sm font-medium text-foreground mt-0.5">
@@ -362,25 +362,21 @@ export default function ContactoPage() {
                   </div>
 
                   <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="flex items-start gap-3">
-                      <Globe size={17} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
+                    <div className="flex items-start gap-2.5">
+                      <Globe size={16} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                          Idiomas
-                        </p>
+                        <p className="text-xs text-muted-foreground">Idiomas</p>
                         <p className="text-xs font-semibold text-foreground mt-0.5">
                           Español · English · Français
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3">
-                      <Clock size={17} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
+                    <div className="flex items-start gap-2.5">
+                      <Clock size={16} className="text-accent mt-0.5 shrink-0" aria-hidden="true" />
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                          Seguimiento
-                        </p>
+                        <p className="text-xs text-muted-foreground">Respuesta</p>
                         <p className="text-xs font-semibold text-foreground mt-0.5">
-                          Correo o WhatsApp
+                          Por correo o WhatsApp
                         </p>
                       </div>
                     </div>
@@ -481,9 +477,9 @@ export default function ContactoPage() {
                       <div className="pcm-field">
                         <label
                           htmlFor="nombre"
-                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground mb-1.5"
+                          className="block text-xs font-semibold text-foreground mb-1.5"
                         >
-                          Nombre del cliente *
+                          Nombre o taller *
                         </label>
                         <input
                           id="nombre"
@@ -504,7 +500,7 @@ export default function ContactoPage() {
                       <div className="pcm-field">
                         <label
                           htmlFor="telefono"
-                          className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground mb-1.5"
+                          className="block text-xs font-semibold text-foreground mb-1.5"
                         >
                           Teléfono / WhatsApp *
                         </label>
@@ -528,7 +524,7 @@ export default function ContactoPage() {
                     <div className="pcm-field">
                       <label
                         htmlFor="email"
-                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground mb-1.5"
+                        className="block text-xs font-semibold text-foreground mb-1.5"
                       >
                         Correo electrónico *
                       </label>
@@ -549,17 +545,17 @@ export default function ContactoPage() {
 
                     {/* Datos del vehículo y pieza */}
                     <div className="pt-2 border-t border-border">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-4">
-                        Datos del Vehículo y Componente
+                      <p className="text-xs font-semibold text-muted-foreground mb-4">
+                        Datos del vehículo y la pieza
                       </p>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                         <div className="pcm-field">
                           <label
                             htmlFor="tipo_pieza"
-                            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground mb-1.5"
+                            className="block text-xs font-semibold text-foreground mb-1.5"
                           >
-                            Tipo de pieza solicitada *
+                            Tipo de pieza *
                           </label>
                           <select
                             id="tipo_pieza"
@@ -570,7 +566,7 @@ export default function ContactoPage() {
                             className="w-full px-3.5 py-2.5 text-sm bg-secondary/60 border border-border rounded text-foreground focus:outline-none focus:border-primary transition-colors"
                           >
                             <option value="" disabled>
-                              Seleccione el componente
+                              Seleccione la pieza
                             </option>
                             {TIPOS_PIEZA.map((tipo) => (
                               <option key={tipo} value={tipo}>
@@ -587,7 +583,7 @@ export default function ContactoPage() {
                         <div className="pcm-field">
                           <label
                             htmlFor="marca"
-                            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground mb-1.5"
+                            className="block text-xs font-semibold text-foreground mb-1.5"
                           >
                             Marca del vehículo *
                           </label>
@@ -619,9 +615,9 @@ export default function ContactoPage() {
                         <div className="sm:col-span-2 pcm-field">
                           <label
                             htmlFor="modelo"
-                            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground mb-1.5"
+                            className="block text-xs font-semibold text-foreground mb-1.5"
                           >
-                            Modelo del vehículo *
+                            Modelo *
                           </label>
                           <input
                             id="modelo"
@@ -640,7 +636,7 @@ export default function ContactoPage() {
                         <div className="pcm-field">
                           <label
                             htmlFor="anio"
-                            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground mb-1.5"
+                            className="block text-xs font-semibold text-foreground mb-1.5"
                           >
                             Año *
                           </label>
@@ -653,7 +649,7 @@ export default function ContactoPage() {
                             maxLength={4}
                             required
                             placeholder="Ej. 2019"
-                            className="w-full px-3.5 py-2.5 text-sm bg-secondary/60 border border-border rounded text-foreground font-mono focus:outline-none focus:border-primary transition-colors"
+                            className="w-full px-3.5 py-2.5 text-sm bg-secondary/60 border border-border rounded text-foreground focus:outline-none focus:border-primary transition-colors"
                           />
                           <p className="field-error items-center gap-1 text-xs text-accent mt-1">
                             <AlertCircle size={12} aria-hidden="true" />
@@ -666,12 +662,12 @@ export default function ContactoPage() {
                     <div className="pcm-field">
                       <label
                         htmlFor="mensaje"
-                        className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground mb-1.5"
+                        className="block text-xs font-semibold text-foreground mb-1.5"
                       >
-                        Descripción de la solicitud *
+                        Detalles de lo que necesitas *
                       </label>
                       <span id="mensaje-hint" className="block text-xs text-muted-foreground mb-1.5">
-                        Incluya cilindrada (ej. 2.4L, 3.5L V6), tracción (4x2 / 4x4), número de chasis/VIN o cualquier detalle relevante.
+                        Si sabes el cilindraje (ej. 2.4L, 3.5L V6), tracción (4x2 / 4x4) o número de chasis (VIN), ponlo aquí.
                       </span>
                       <textarea
                         id="mensaje"
@@ -682,7 +678,7 @@ export default function ContactoPage() {
                         aria-describedby="mensaje-hint"
                         value={mensaje}
                         onChange={(e) => setMensaje(e.target.value)}
-                        placeholder="Describa la pieza que necesita..."
+                        placeholder="Cuéntanos qué pieza necesitas..."
                         className="w-full px-3.5 py-2.5 text-sm bg-secondary/60 border border-border rounded text-foreground focus:outline-none focus:border-primary transition-colors resize-y"
                       />
                       <p className="field-error items-center gap-1 text-xs text-accent mt-1">
@@ -695,11 +691,11 @@ export default function ContactoPage() {
                       <button
                         type="submit"
                         disabled={status === 'sending'}
-                        className="inline-flex items-center justify-center gap-2.5 bg-accent hover:bg-accent/90 disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider px-8 py-4 rounded transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 disabled:opacity-60 text-white text-sm font-semibold px-7 py-3.5 rounded transition-colors cursor-pointer"
                       >
                         <Send size={15} aria-hidden="true" />
                         <span>
-                          {status === 'sending' ? 'Procesando solicitud...' : 'Enviar Solicitud'}
+                          {status === 'sending' ? 'Enviando solicitud...' : 'Enviar solicitud'}
                         </span>
                       </button>
                       <span className="text-xs text-muted-foreground">

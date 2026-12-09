@@ -146,15 +146,15 @@
 
   .bg-tech-grid {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
   .bg-light-grid {
     background-image:
-      linear-gradient(to right, rgba(10, 24, 46, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(10, 24, 46, 0.045) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(to right, rgba(10, 24, 46, 0.018) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 24, 46, 0.018) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 }

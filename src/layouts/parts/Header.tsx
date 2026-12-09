@@ -12,10 +12,10 @@ import {
 } from '@/lib/site-config';
 
 const navLinks = [
-  { index: '01', label: 'Inicio', href: '/' },
-  { index: '02', label: 'Catálogo', href: '/catalogo' },
-  { index: '03', label: 'Nosotros', href: '/nosotros' },
-  { index: '04', label: 'Contacto', href: '/contacto' },
+  { label: 'Inicio', href: '/' },
+  { label: 'Catálogo', href: '/catalogo' },
+  { label: 'Nosotros', href: '/nosotros' },
+  { label: 'Contacto', href: '/contacto' },
 ];
 
 export default function Header() {
@@ -70,18 +70,18 @@ export default function Header() {
         <div className="hidden lg:block bg-[#040913] border-b border-white/[0.06] text-[11px] text-slate-300">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 h-8 flex items-center justify-between">
             <div className="flex items-center gap-5">
-              <span className="inline-flex items-center gap-2 font-mono uppercase tracking-wider text-slate-300">
+              <span className="inline-flex items-center gap-2 text-slate-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                Corredor Comercial: Canadá → República Dominicana
+                Importación directa de Canadá a Punta Cana, RD
               </span>
               <span className="text-white/15" aria-hidden="true">/</span>
               <span className="inline-flex items-center gap-1.5 text-slate-400">
                 <Globe size={12} className="text-slate-400" aria-hidden="true" />
-                ES · EN · FR
+                Español · English · Français
               </span>
             </div>
 
-            <div className="flex items-center gap-5 font-mono">
+            <div className="flex items-center gap-5">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
@@ -124,7 +124,7 @@ export default function Header() {
                 alt="Punta Canada Motors"
                 width={220}
                 height={150}
-                className="h-[66px] sm:h-[74px] lg:h-[84px] w-auto object-contain mix-blend-lighten transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-[66px] sm:h-[74px] lg:h-[84px] w-auto object-contain mix-blend-lighten"
               />
             </Link>
 
@@ -258,14 +258,11 @@ export default function Header() {
                           active ? 'text-white' : 'text-slate-300 hover:text-white'
                         }`}
                       >
-                        <span className="flex items-center gap-3.5">
-                          <span className="font-mono text-xs text-accent">{link.index}</span>
-                          <span className="font-heading text-lg font-semibold uppercase tracking-wide">
-                            {link.label}
-                          </span>
+                        <span className="font-heading text-lg font-semibold">
+                          {link.label}
                         </span>
                         {active ? (
-                          <span className="text-[10px] font-mono uppercase tracking-widest bg-accent/20 text-white border border-accent/50 px-2 py-0.5 rounded">
+                          <span className="text-xs font-medium bg-accent/20 text-white border border-accent/50 px-2 py-0.5 rounded">
                             Actual
                           </span>
                         ) : (

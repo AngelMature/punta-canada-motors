@@ -38,12 +38,12 @@ export default function Footer() {
                 loading="lazy"
                 width={260}
                 height={180}
-                className="h-24 sm:h-28 w-auto object-contain mix-blend-lighten transition-transform duration-300 group-hover:scale-[1.02]"
+                className="h-24 sm:h-28 w-auto object-contain mix-blend-lighten"
               />
             </Link>
 
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              Especialistas en localización, inspección e importación directa de motores, transmisiones y componentes mecánicos desde Canadá hacia Punta Cana y toda la República Dominicana.
+              Compramos motores, transmisiones y repuestos usados directo en Canadá, los revisamos y los traemos a Punta Cana y toda República Dominicana.
             </p>
 
             <div className="inline-flex items-center gap-2 text-xs text-slate-300 bg-white/[0.04] border border-white/10 px-3.5 py-2 rounded">
@@ -54,7 +54,7 @@ export default function Footer() {
 
           {/* Columna 2: Navegación */}
           <div className="lg:col-span-2">
-            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400 mb-5">
+            <h2 className="font-heading text-sm font-semibold text-white mb-4">
               Empresa
             </h2>
             <ul className="space-y-3">
@@ -78,8 +78,8 @@ export default function Footer() {
 
           {/* Columna 3: Líneas de importación */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400 mb-5">
-              Líneas de Catálogo
+            <h2 className="font-heading text-sm font-semibold text-white mb-4">
+              Líneas de catálogo
             </h2>
             <ul className="space-y-3">
               {specialtyLinks.map((link) => (
@@ -97,8 +97,8 @@ export default function Footer() {
 
           {/* Columna 4: Contacto directo */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400 mb-5">
-              Contacto Directo
+            <h2 className="font-heading text-sm font-semibold text-white mb-4">
+              Contacto directo
             </h2>
             <ul className="space-y-4">
               <li>
@@ -108,11 +108,11 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="group block p-3 rounded bg-white/[0.03] border border-white/10 hover:border-accent/60 transition-colors"
                 >
-                  <span className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">
+                  <span className="flex items-center gap-2 text-xs text-slate-400 mb-1">
                     <MessageCircle size={13} className="text-accent" aria-hidden="true" />
                     WhatsApp Canadá
                   </span>
-                  <span className="font-mono text-sm font-semibold text-white group-hover:text-accent transition-colors">
+                  <span className="text-sm font-semibold text-white group-hover:text-accent transition-colors">
                     {WHATSAPP_DISPLAY}
                   </span>
                 </a>
@@ -121,12 +121,12 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Phone size={15} className="text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <span className="block text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                  <span className="block text-xs text-slate-400">
                     República Dominicana
                   </span>
                   <a
                     href={`tel:${RD_PHONE_TEL}`}
-                    className="font-mono text-sm text-slate-200 hover:text-white transition-colors"
+                    className="text-sm text-slate-200 hover:text-white transition-colors"
                   >
                     {RD_PHONE_DISPLAY}
                   </a>
@@ -136,8 +136,8 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Mail size={15} className="text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <span className="block text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                    Correo Electrónico
+                  <span className="block text-xs text-slate-400">
+                    Correo electrónico
                   </span>
                   <a
                     href={`mailto:${COMPANY_EMAIL}`}
@@ -151,8 +151,8 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={15} className="text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
                 <div>
-                  <span className="block text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                    Operaciones en RD
+                  <span className="block text-xs text-slate-400">
+                    Base en RD
                   </span>
                   <span className="text-sm text-slate-300">
                     Punta Cana, República Dominicana
@@ -168,8 +168,8 @@ export default function Footer() {
       <div className="border-t border-white/[0.08] bg-[#030710]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Punta Canada Motors. Todos los derechos reservados.</p>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
-            Importación Automotriz · Canadá &amp; República Dominicana
+          <p className="text-xs text-slate-500">
+            Importación automotriz · Canadá y República Dominicana
             <span aria-hidden="true"> · </span>
             <Link to="/admin" rel="nofollow" className="text-slate-600 hover:text-white transition-colors">
               Admin

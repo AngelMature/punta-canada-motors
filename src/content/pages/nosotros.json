@@ -1,86 +1,86 @@
 {
   "hero": {
-    "title": "Quiénes Somos",
-    "subtitle": "Su socio de confianza para importación de piezas automotrices desde Canadá"
+    "title": "Quiénes somos",
+    "subtitle": "Un dominicano en Canadá trayendo motores, transmisiones y piezas buenas directo a Punta Cana y todo el país."
   },
   "story": {
-    "title": "Nuestra Historia",
+    "title": "Cómo empezó Punta Canada Motors",
     "paragraphs": [
       {
         "id": "p-1",
-        "text": "Punta Canada Motors nació de la necesidad real de los conductores de Punta Cana y la República Dominicana de acceder a piezas mecánicas seleccionadas a precios justos. Fundada por un dominicano radicado en Canadá, nuestra empresa conecta directamente el mercado canadiense con los talleres y conductores de la isla."
+        "text": "Punta Canada Motors nació de algo bien real: aquí en Punta Cana y en todo el país cuesta conseguir un motor o una transmisión buena a precio justo y sabiendo de dónde salió. Como dominicano viviendo en Canadá, empezamos a comprar las piezas directo allá para traerlas a talleres y dueños de vehículos en la isla."
       },
       {
         "id": "p-2",
-        "text": "Con experiencia directa en el sector automotriz canadiense, trabajamos con proveedores establecidos y cuidamos cada etapa del proceso de importación. Cada pieza que enviamos es revisada físicamente antes de salir de Canadá."
+        "text": "Trabajamos directo con desarmaderos y suplidores establecidos en Canadá. Antes de montar cualquier pieza en el contenedor, se revisa físicamente y se confirma que corresponda al vehículo."
       },
       {
         "id": "p-3",
-        "text": "Hoy atendemos a clientes en toda la República Dominicana, con base de operaciones en Punta Cana. Nuestro equipo habla español, inglés y francés para atender a todos nuestros clientes sin barreras."
+        "text": "Hoy despachamos desde Punta Cana hacia cualquier punto de República Dominicana. Te atendemos directo en español, inglés o francés, según prefieras."
       }
     ]
   },
   "values": {
-    "title": "Nuestros Valores",
+    "title": "Cómo trabajamos",
     "items": [
       {
         "id": "v-1",
         "icon": "shield",
-        "title": "Selección Verificada",
-        "description": "Cada pieza es revisada físicamente antes de ser enviada para cuidar que se encuentre en buen estado operativo."
+        "title": "Revisamos antes de enviar",
+        "description": "Cada motor, transmisión o pieza se chequea físicamente en Canadá antes de empacarlo en el contenedor."
       },
       {
         "id": "v-2",
         "icon": "truck",
-        "title": "Importación Directa",
-        "description": "Sin intermediarios. Compramos directamente a desarmaderos y proveedores establecidos en Canadá."
+        "title": "Sin intermediarios",
+        "description": "Compramos directo en Canadá a suplidores establecidos, sin pasar por manos de más."
       },
       {
         "id": "v-3",
         "icon": "headphones",
-        "title": "Atención Personalizada",
-        "description": "Acompañamiento directo por correo y WhatsApp. Atención en español, inglés y francés."
+        "title": "Trato directo",
+        "description": "Te respondemos directo por WhatsApp, teléfono o correo en español, inglés o francés."
       },
       {
         "id": "v-4",
         "icon": "map-pin",
-        "title": "Servicio Local",
-        "description": "Estamos en Punta Cana. Conocemos el mercado dominicano y las necesidades de nuestros clientes."
+        "title": "Base en Punta Cana",
+        "description": "Conocemos los carros que se mueven aquí y coordinamos entregas en Punta Cana y envíos al resto del país."
       }
     ]
   },
   "process": {
-    "title": "Nuestro Proceso de Importación",
+    "title": "Paso a paso de la importación",
     "steps": [
       {
         "id": "s-1",
-        "number": "01",
+        "number": "1",
         "title": "Búsqueda en Canadá",
-        "description": "Localizamos la pieza en nuestra red de proveedores canadienses establecidos. Verificamos su estado físico y compatibilidad."
+        "description": "Con los datos de tu carro buscamos la pieza exacta con nuestros suplidores en Canadá."
       },
       {
         "id": "s-2",
-        "number": "02",
-        "title": "Inspección y Verificación",
-        "description": "Cada pieza es revisada físicamente antes de ser empacada en el contenedor de exportación."
+        "number": "2",
+        "title": "Revisión física",
+        "description": "Chequeamos la pieza y confirmamos la compatibilidad antes de montarla en el contenedor."
       },
       {
         "id": "s-3",
-        "number": "03",
-        "title": "Importación y Aduana",
-        "description": "Gestionamos los trámites de importación marítima y aduana hacia República Dominicana."
+        "number": "3",
+        "title": "Barco y aduana",
+        "description": "Manejamos el envío marítimo y los trámites de aduana hasta República Dominicana."
       },
       {
         "id": "s-4",
-        "number": "04",
-        "title": "Entrega en Punta Cana",
-        "description": "Entregamos la pieza directamente en Punta Cana o coordinamos el envío a cualquier punto de la República Dominicana."
+        "number": "4",
+        "title": "Entrega en RD",
+        "description": "La recoges en Punta Cana o te coordinamos el envío a tu ciudad. Tiempo estimado por encargo: [COMPLETAR: tiempo de entrega]."
       }
     ]
   },
   "contact": {
-    "title": "¿Listo para Encontrar su Pieza?",
-    "description": "Contáctenos hoy y le ayudamos a localizar el componente adecuado para su vehículo.",
-    "button": "Contáctenos Ahora"
+    "title": "¿Buscas una pieza para tu carro?",
+    "description": "Escríbenos con marca, modelo y año y te decimos si la tenemos aquí o te la buscamos en Canadá.",
+    "button": "Pedir cotización"
   }
 }

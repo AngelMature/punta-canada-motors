@@ -253,7 +253,7 @@ export default function CatalogoPage() {
       if (v === null || v === '' || v === 'all') next.delete(k);
       else next.set(k, v);
     }
-    setParams(next, { replace: true });
+    setParams(next, { replace: true, preventScrollReset: true });
   };
 
   const items = manifest?.items ?? [];
@@ -521,7 +521,7 @@ export default function CatalogoPage() {
   const hasFilters = q !== '' || activeFilterChips.length > 0 || !soloDisp;
   const reset = () => {
     setSearchInput('');
-    setParams({}, { replace: true });
+    setParams({}, { replace: true, preventScrollReset: true });
   };
   const shown = results.slice(0, visible);
   const containerName = manifest?.contenedor ?? '';
